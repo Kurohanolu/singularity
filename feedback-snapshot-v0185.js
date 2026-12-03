@@ -12,6 +12,11 @@
    const r=last.r;
    result={minimumDamage:Math.min(...r.rolls),maximumDamage:Math.max(...r.rolls),koProbability:r.koProbability??null,baseDamage:r.base,attackStat:r.attack,defenseStat:r.defense,effectivePower:r.effectivePower};
   }
+  if(engineInput){
+   if(engineInput.balanceVersion!=='2026-12-02'||engineInput.fireBoost!==engineInput.flashFireActivated)throw Error('snapshot_unavailable');
+   delete engineInput.balanceVersion;
+   delete engineInput.fireBoost;
+  }
   const snapshot={schemaVersion:1,appVersion:window.ChlohaFeedbackRelease.identify(document.title).wireVersion,engineVersion:window.ChlohaDamageEngine?.version||'',locale:window.ChlohaLocale?.get?.()||'ja',selection,controls,engineInput,result};
   if(!C.validateSnapshot(snapshot))throw Error('snapshot_unavailable');
   return JSON.parse(JSON.stringify(snapshot));

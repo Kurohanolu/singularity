@@ -1,8 +1,8 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "preRelease": null,
-  "tag": "v1.1.0",
-  "name": "Singularity v1.1.0",
+  "tag": "v1.2.0",
+  "name": "Singularity v1.2.0",
   "publicUrl": "https://kurohanolu.github.io/singularity/",
   "product": "Singularity",
   "developer": "Chloha Labs",
@@ -13,5 +13,9 @@
     "favicon": "assets/singularity/favicon.png",
     "appleTouch": "assets/singularity/apple-touch-icon.png"
   },
-  "channel": "stable"
+  "channel": "stable",
+  "regulation": "M-D",
+  "balanceVersion": "2026-12-02",
+  "dataVersion": "2026-12-03",
+  "coreVersion": "1.2"
 }

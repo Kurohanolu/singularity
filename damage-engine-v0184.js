@@ -75,7 +75,7 @@ registerFixedModifier('stat','solarPower',13,c=>c.side==='attack'&&c.a.attAbilit
 registerFixedModifier('stat','defeatist',13,c=>c.side==='attack'&&c.a.attAbility==='defeatist'&&c.a.attCurrentHp*2<=c.a.attMaxHp,2048);
 registerFixedModifier('stat','orichalcumPulse',13,c=>c.side==='attack'&&c.a.attAbility==='orichalcumPulse'&&c.a.category==='physical'&&c.a.weather==='sun',5461);
 registerFixedModifier('stat','hadronEngine',13,c=>c.side==='attack'&&c.a.attAbility==='hadronEngine'&&c.a.category==='special'&&c.a.terrain==='electric',5461);
-registerFixedModifier('stat','toxicBoost',13,c=>c.side==='attack'&&c.a.attAbility==='toxicBoost'&&c.a.category==='physical'&&c.a.poisoned,6144);
+registerFixedModifier('stat','toxicBoost',13,c=>c.a.balanceVersion!=='2026-12-02'&&c.side==='attack'&&c.a.attAbility==='toxicBoost'&&c.a.category==='physical'&&c.a.poisoned,6144);
 registerFixedModifier('stat','flareBoost',13,c=>c.side==='attack'&&c.a.attAbility==='flareBoost'&&c.a.category==='special'&&c.a.burn,6144);
 registerModifier('stat','hustle',0,c=>c.side==='attack'&&c.a.attAbility==='hustle'&&c.a.category==='physical',(_,v)=>pokeRound(v,6144));
 registerFixedModifier('stat','hugePower',12,c=>c.side==='attack'&&c.a.attAbility==='hugePower'&&c.a.category==='physical',8192);
@@ -116,6 +116,7 @@ registerFixedModifier('power','punkRock',15,c=>c.a.attAbility==='punkRock'&&PUNK
 registerFixedModifier('power','sandForce',15,c=>c.a.attAbility==='sandForce'&&c.a.weather==='sand'&&['いわ','じめん','はがね'].includes(c.a.moveType),5325);
 registerFixedModifier('stat','rockyPayload',13,c=>c.side==='attack'&&c.a.attAbility==='rockyPayload'&&c.a.moveType==='いわ',6144);
 registerFixedModifier('power','toughClaws',15,c=>c.a.attAbility==='toughClaws'&&isContactMove(c.a),5325);
+registerFixedModifier('power','toxicBoost',19,c=>c.a.balanceVersion==='2026-12-02'&&c.a.attAbility==='toxicBoost'&&c.a.category==='physical'&&c.a.poisoned,8192);
 registerFixedModifier('power','reckless',19,c=>c.a.attAbility==='reckless'&&RECKLESS_MOVES.has(c.a.moveId),4915);
 registerFixedModifier('stat','transistor',13,c=>c.side==='attack'&&c.a.attAbility==='transistor'&&c.a.moveType==='でんき',5325);
 registerFixedModifier('stat','dragonsMaw',13,c=>c.side==='attack'&&c.a.attAbility==='dragonsMaw'&&c.a.moveType==='ドラゴン',6144);
@@ -162,7 +163,7 @@ registerFixedModifier('stat','waterBubbleDefense',14,c=>c.side==='attack'&&c.a.d
 registerFixedModifier('final','shadowShield',30,c=>c.a.defAbility==='shadowShield'&&c.a.currentHp===c.a.hp,2048);
 registerFixedModifier('final','multiscale',30,c=>c.a.defAbility==='multiscale'&&c.a.currentHp===c.a.hp,2048);
 registerFixedModifier('power','supremeOverlord',21,c=>c.a.attAbility==='supremeOverlord'&&(c.a.supremeOverlordFainted||0)>0,c=>[4096,4506,4915,5325,5734,6144][Math.min(5,c.a.supremeOverlordFainted)]);
-registerFixedModifier('stat','flashFireBoost',13,c=>c.side==='attack'&&c.a.attAbility==='flashFire'&&c.a.flashFireActivated===true&&c.a.moveType==='ほのお',6144);
+registerFixedModifier('stat','flashFireBoost',13,c=>c.side==='attack'&&((c.a.attAbility==='flashFire'&&c.a.flashFireActivated===true)||(c.a.balanceVersion==='2026-12-02'&&c.a.fireBoost===true))&&c.a.moveType==='ほのお',6144);
 registerFixedModifier('power','battery',16,c=>c.a.allyBattery===true&&c.a.category==='special',5325);
 registerFixedModifier('power','powerSpot',17,c=>c.a.allyPowerSpot===true,5325);
 registerFixedModifier('final','neuroforce',25,c=>c.a.attAbility==='neuroforce'&&c.a.defTypes.reduce((m,t)=>m*moveTypeEffect(c.a,t),1)>1,5120);
@@ -175,6 +176,8 @@ registerFixedModifier('final','expertBelt',70,c=>c.a.attItem==='expertBelt'&&c.a
 registerFixedModifier('final','lifeOrb',70,c=>c.a.attItem==='lifeOrb',5324);
 registerModifier('final','customMultiplier',90,c=>(c.a.customMultiplier??1)!==1,(c,v)=>pokeRound(v,fp(c.a.customMultiplier)));
 function validate(a){
+ if(a.balanceVersion!==undefined&&!['v1.1.0','2026-12-02'].includes(a.balanceVersion))throw Error('未対応のバランス更新');
+ if(a.fireBoost!==undefined&&(typeof a.fireBoost!=='boolean'||(a.fireBoost&&a.balanceVersion!=='2026-12-02')))throw Error('ほのお強化状態のバージョンまたは値が不正');
  if(a.defStatus!==undefined&&!['none','burn','poison','paralysis','sleep','freeze'].includes(a.defStatus))throw Error('防御側の状態異常が不正');
  for(const k of ['thermalExchangeActivated','angerPointActivated','rattledActivated'])if(a[k]!==undefined&&typeof a[k]!=='boolean')throw Error('特性発動条件が不正');
  if(a.poisoned!==undefined&&typeof a.poisoned!=='boolean')throw Error('どく状態が不正');
@@ -217,5 +220,5 @@ let hitRolls=null,secondHitRolls=null,koProbability=null;if(a.moveMechanic==='du
  ctx.trace.push('2発合計KO率（256組）: '+(koProbability===null?'対象がひんし':(koProbability*100).toFixed(2)+'%'));
  }
 const probe={...ctx,trace:ctx.trace};let d=floor(of32(base*100)/100);if(immune){ctx.trace.push('無効判定: タイプまたは特性によってダメージ0');d=0;}else{d=applyLayer('postRandom',probe,d);d=applyLayer('final',probe,d);d=of16(Math.max(1,d));}ctx.trace.push(`最終ダメージ（乱数100${hitRolls?'・2発合計':''}）: ${hitRolls?d+secondHitRolls[15]:d}`);return {rolls,hitRolls,koProbability,trace:ctx.trace,attack,defense,base,effectivePower,stab:ctx.stab,effectiveness:a.defTypes.reduce((x,t)=>x*moveTypeEffect(a,t),1)};}
-const DamageEngine=Object.freeze({calculate,hpScaledPower,effectiveSpeed,electroBallPower,registerModifier,afterFirstHit,GameData,pokeRound,isGrounded,FIXED_MODS,version:'0.184'});window.ChlohaDamageEngine=DamageEngine;
+const DamageEngine=Object.freeze({calculate,hpScaledPower,effectiveSpeed,electroBallPower,registerModifier,afterFirstHit,GameData,pokeRound,isGrounded,FIXED_MODS,version:'1.2'});window.ChlohaDamageEngine=DamageEngine;
 })();
