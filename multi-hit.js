@@ -35,8 +35,8 @@ const ChlohaMultiHit = (() => {
   if(typeof rollsForHit!=='function')throw Error('rollsForHit must be a function');
   const totals=new Map();
   for(const [count,prob] of Object.entries(hits)){
-   const arrays=Array.from({length:Number(count)},(_,i)=>rollsForHit(i,Number(count)));
-   for(const [damage,p] of convolve(arrays,Number(count)))totals.set(damage,(totals.get(damage)||0)+p*prob);
+   const arrays=Array.from({length:Math.min(Number(count),options.maxHits??Infinity)},(_,i)=>rollsForHit(i,Number(count)));
+   for(const [damage,p] of convolve(arrays,arrays.length))totals.set(damage,(totals.get(damage)||0)+p*prob);
   }
   return new Map([...totals].sort((a,b)=>a[0]-b[0]));
  }
@@ -83,17 +83,17 @@ const ChlohaMultiHit = (() => {
  }
  // Showdown battle-actions.ts: Loaded Dice Population Bomb chooses 4-10 hits
  // uniformly, with one accuracy check; Skill Link removes multiaccuracy.
- function specialItemDistribution(name,rollsForHit,{accuracy=0.9,skillLink=false,loadedDice=false}={}){
+ function specialItemDistribution(name,rollsForHit,{accuracy=0.9,skillLink=false,loadedDice=false,maxHits=Infinity}={}){
   const spec=specialMoveSpec(name);
   if(!spec)throw Error('Unsupported special multi-hit move: '+name);
   if(!Number.isFinite(accuracy)||accuracy<0||accuracy>1)throw Error('Invalid accuracy');
   if(typeof rollsForHit!=='function')throw Error('rollsForHit must be a function');
-  if(!skillLink&&!loadedDice)return specialMoveDistribution(name,rollsForHit,{accuracies:Array(spec.hits).fill(accuracy)});
+  if(!skillLink&&!loadedDice)return sequentialDistribution(rollsForHit,Array(Math.min(spec.hits,maxHits)).fill(accuracy));
   const counts=loadedDice&&!skillLink&&spec.hits===10?[4,5,6,7,8,9,10]:[spec.hits];
   const distribution=new Map([[0,1-accuracy]]);
   for(const count of counts){
-   const perHit=Array.from({length:count},(_,i)=>rollsForHit(i,count));
-   for(const [damage,p] of convolve(perHit,count))
+   const perHit=Array.from({length:Math.min(count,maxHits)},(_,i)=>rollsForHit(i,count));
+   for(const [damage,p] of convolve(perHit,perHit.length))
     distribution.set(damage,(distribution.get(damage)||0)+accuracy*p/counts.length);
   }
   return new Map([...distribution].sort((a,b)=>a[0]-b[0]));

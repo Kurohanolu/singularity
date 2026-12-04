@@ -40,28 +40,3 @@ jobs:
           persist-credentials: false
       - name: Verify live deployment bytes
         run: python3 .github/scripts/verify-public-bundle.py --live
-  release:
-    needs: deploy
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Create the immutable v1.2.0 Stable release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          tag=v1.2.0
-          if gh release view "$tag" --json tagName,isDraft,isPrerelease,targetCommitish >/tmp/release.json 2>/dev/null; then
-            test "$(jq -r .tagName /tmp/release.json)" = "$tag"
-            test "$(jq -r .isDraft /tmp/release.json)" = false
-            test "$(jq -r .isPrerelease /tmp/release.json)" = false
-            test "$(git ls-remote origin "refs/tags/$tag" | cut -f1)" = "$GITHUB_SHA"
-          else
-            gh release create "$tag" --target "$GITHUB_SHA" --title "Singularity v1.2.0 Stable" \
-              --notes "Regulation M-D Stable. The deployed 46-file inventory is bound to distribution.json."
-          fi

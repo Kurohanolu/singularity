@@ -1,9 +1,9 @@
 /* Calculator controls only. No report text, contact details, snapshots, history or credentials. */
 (function(root){
  'use strict';
- const LEGACY='singularity.calculator.v1',KEY='singularity.calculator.v1.2',IMPORTED=KEY+'.imported',VERSION=1,MAX_AGE=30*24*60*60*1000;
+ const LEGACY='singularity.calculator.v1.2',KEY='singularity.calculator.v1.2.1',IMPORTED=KEY+'.imported',VERSION=1,MAX_AGE=30*24*60*60*1000;
  const STATS=['hp','attack','defense','specialAttack','specialDefense','speed'];
- const IDS=('dbAttPokemon dbDefPokemon dbMove dbAuto dbFoulAttackEv dbFoulAttackNature ragingBullForm auraWheelForm conditionalPower terrain weather attGrounding defGrounding customMultiplier level power attack defense hp currentHp attackStage defenseStage moveType category attType1 attType2 defType1 defType2 attItem defItem attAbility defAbility stabMode burn poisoned thermalExchangeActivated angerPointActivated rattledActivated flashFireActivated critical helpingHand attMaxHp attCurrentHp forceLowHpAbility attSpeed defSpeed attSpeedStage defSpeedStage attParalyzed defParalyzed attTailwind defTailwind rageFistHits faintedAllies storedPower_atk storedPower_def storedPower_spa storedPower_spd storedPower_spe storedPower_accuracy storedPower_evasion defStatus battleFormat spread targetSwitchedIn allyBattery allyPowerSpot supremeOverlordFainted partnerOppositePlusMinus friendGuardCount screen flingPower dragonDartsHits beatUpStats').split(' ');
+ const IDS=('dbAttPokemon dbDefPokemon dbMove dbAuto mdConsecutive mdTargetActed mdAttStatus mdActedLast dbFoulAttackEv dbFoulAttackNature ragingBullForm auraWheelForm conditionalPower terrain weather attGrounding defGrounding customMultiplier level power attack defense hp currentHp attackStage defenseStage moveType category attType1 attType2 defType1 defType2 attItem defItem attAbility defAbility stabMode burn poisoned thermalExchangeActivated angerPointActivated rattledActivated flashFireActivated critical helpingHand attMaxHp attCurrentHp forceLowHpAbility attSpeed defSpeed attSpeedStage defSpeedStage attParalyzed defParalyzed attTailwind defTailwind rageFistHits faintedAllies storedPower_atk storedPower_def storedPower_spa storedPower_spd storedPower_spe storedPower_accuracy storedPower_evasion defStatus battleFormat spread targetSwitchedIn allyBattery allyPowerSpot supremeOverlordFainted partnerOppositePlusMinus friendGuardCount screen flingPower dragonDartsHits beatUpStats').split(' ');
  const COPY={
   ja:['計算条件を初期化','計算条件は最終保存から30日以内に復元できます。期限切れの保存は次回読み込み時に削除します。初期化ですぐ削除できます。複数タブでは最後の保存を次回復元します。','計算条件を初期化しました。','この環境では条件を保存できません。計算は引き続き利用できます。'],
   en:['Reset calculation','Settings can be restored for 30 days after the last save. Expired settings are deleted on the next load; Reset deletes them immediately. With multiple tabs, the last saved settings are restored on the next load.','Calculation settings reset.','Settings cannot be saved in this environment. You can continue calculating.'],
@@ -89,6 +89,8 @@
    try{
     for(const id of ['dbAttPokemon','dbDefPokemon'])put(id,state.controls[id]);
     ui.persistencePrepare();
+    put('dbMove',state.controls.dbMove);
+    ui.prepareItemChoices(state.controls.dbMove);
     for(const id of IDS)put(id,state.controls[id]);
     ui.persistenceRestore(state);doc.dispatchEvent(new Event('md:controls-restored'));
    }finally{applying=false;}
@@ -105,8 +107,23 @@
   }
   try{
    if(root.localStorage.getItem(IMPORTED)===null){
-     const legacy=root.localStorage.getItem(LEGACY);
-     if(root.localStorage.getItem(KEY)===null && decode(legacy,specs)) root.localStorage.setItem(KEY,legacy);
+     const legacy=root.localStorage.getItem(LEGACY)??(root.localStorage.getItem(LEGACY+'.imported')===null?root.localStorage.getItem('singularity.calculator.v1'):null);
+     if(root.localStorage.getItem(KEY)===null && typeof legacy==='string' && legacy.length<=32768){
+       let record;
+       try {record=JSON.parse(legacy);} catch {record=null;}
+       const values=record?.state?.controls;
+       if(values){
+         values.mdAttStatus=values.burn?'burn':values.poisoned?'poison':values.attParalyzed?'paralysis':'none';
+         if(values.defStatus==='none'&&values.defParalyzed)values.defStatus='paralysis';
+         values.mdConsecutive='1';
+         values.mdTargetActed=false;
+         values.mdActedLast=false;
+         const retired=new Set([...Object.keys(root.ChlohaBattleData.TYPE_PLATES),'loadedDice','autoResistBerry']);
+         for(const key of ['attItem','defItem'])if(retired.has(values[key]))values[key]='none';
+         const projected=JSON.stringify(record);
+         if(decode(projected,specs))root.localStorage.setItem(KEY,projected);
+       }
+     }
      root.localStorage.setItem(IMPORTED,'1');
    }
    const raw=root.localStorage.getItem(KEY);if(raw!==null){const state=decode(raw,specs);if(state)apply(state);else root.localStorage.removeItem(KEY);}}catch{storageError();}
