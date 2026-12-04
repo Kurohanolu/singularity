@@ -250,6 +250,6 @@ let hitRolls=null,secondHitRolls=null,koProbability=null;if(a.moveMechanic==='du
  ctx.trace.push('2発合計の最小〜最大: '+Math.min(...totals)+'〜'+Math.max(...totals));
  ctx.trace.push('2発合計KO率（256組）: '+(koProbability===null?'対象がひんし':(koProbability*100).toFixed(2)+'%'));
  }
-const probe={...ctx,trace:ctx.trace};let d=floor(of32(base*100)/100);if(immune){ctx.trace.push('無効判定: タイプまたは特性によってダメージ0');d=0;}else{d=applyLayer('postRandom',probe,d);d=applyLayer('final',probe,d);d=of16(Math.max(1,d));}ctx.trace.push(`最終ダメージ（乱数100${hitRolls?'・2発合計':''}）: ${hitRolls?d+secondHitRolls[15]:d}`);return {rolls,hitRolls,koProbability,trace:ctx.trace,attack,defense,base,effectivePower,stab:ctx.stab,effectiveness:a.defTypes.reduce((x,t)=>x*moveTypeEffect(a,t),1)};}
+const probe={...ctx,trace:ctx.trace};let d=floor(of32(base*100)/100);if(immune){ctx.trace.push('無効判定: タイプまたは特性によってダメージ0');d=0;}else{d=applyLayer('postRandom',probe,d);d=applyLayer('final',probe,d);d=of16(Math.max(1,d));}ctx.trace.push(`最終ダメージ（乱数100${hitRolls?'・2発合計':''}）: ${hitRolls?d+secondHitRolls[15]:d}`);return {effectiveMoveType:a.moveType,effectiveCategory:a.category,rolls,hitRolls,koProbability,trace:ctx.trace,attack,defense,base,effectivePower,stab:ctx.stab,effectiveness:a.defTypes.reduce((x,t)=>x*moveTypeEffect(a,t),1)};}
 const DamageEngine=Object.freeze({calculate,hpScaledPower,effectiveSpeed,electroBallPower,registerModifier,afterFirstHit,GameData,pokeRound,isGrounded,FIXED_MODS,version:'1.2'});window.ChlohaDamageEngine=DamageEngine;
 })();

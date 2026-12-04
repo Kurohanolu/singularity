@@ -344,7 +344,7 @@ function translateOptions(){
  const root=document.getElementById('app');
  if(!root)return;
  // Legacy move-form selectors live outside #app; include them in native option localization.
- const selects=[...document.querySelectorAll('select')];
+ const selects=[...document.querySelectorAll('select:not([data-selector-ui])')];
  for(const select of selects){
   if(select.id==='chloha-locale'||select.closest('[data-no-translate]'))continue;
   for(const option of select.options){
