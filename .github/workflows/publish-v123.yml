@@ -1,0 +1,54 @@
+name: Publish Singularity v1.2.3 release
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-v123.yml]
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'Kurohanolu/singularity'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the exact published target and source archives
+        env:
+          TARGET: 99f6fe4ad46f06c3bcc29563823359d49e7e235c
+          SOURCE: 2888dc46a418f56bc45710a474ea48ece05e9ec0
+          INVENTORY: 4b46feee33d4720e385d4b12e4f9589e341cc888f5af089379a81001a9eca91d
+        run: |
+          test "$GITHUB_SHA" = "$(git rev-parse HEAD)"
+          git cat-file -e "$TARGET^{commit}"
+          git checkout --detach "$TARGET"
+          test "$(jq -r .tag release.json)" = v1.2.3
+          test "$(jq -r .source_sha distribution.json)" = "$SOURCE"
+          test "$(python3 - <<'PY'
+          import hashlib,json
+          d=json.load(open('distribution.json'))['files']
+          print(hashlib.sha256(json.dumps(d,sort_keys=True,separators=(',',':')).encode()).hexdigest())
+          PY
+          )" = "$INVENTORY"
+          GITHUB_SHA="$TARGET" python3 .github/scripts/verify-public-bundle.py --github-archives --stage "$RUNNER_TEMP/site"
+      - name: Create the immutable stable tag and Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: 99f6fe4ad46f06c3bcc29563823359d49e7e235c
+        run: |
+          if gh release view v1.2.3 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "v1.2.3 already exists"
+            exit 1
+          fi
+          gh release create v1.2.3 --repo "$GITHUB_REPOSITORY" --target "$TARGET" --title "Singularity v1.2.3 Stable" --notes-file - <<'EOF'
+          匿名フィードバック機能を公開版から撤去しました。
+
+          - 計算エンジン、M-Dデータ、10言語の辞書は v1.2.2 と同一です。
+          - 公開ランタイムは46ファイルから40ファイルになり、フィードバック専用6ファイルを除外しました。
+          - 公開ページからWorker、D1、Turnstile、Accessへの依存と通信を除去しました。
+          - ランタイム一覧SHA-256: `4b46feee33d4720e385d4b12e4f9589e341cc888f5af089379a81001a9eca91d`
+          - Private統合SHA: `2888dc46a418f56bc45710a474ea48ece05e9ec0`
+
+          計算機: https://kurohanolu.github.io/singularity/
+          EOF
