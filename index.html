@@ -1,4 +1,4 @@
-<!doctype html><!-- Pages publish: v1.2.3 --><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Singularity v1.2.3</title><style>
+<!doctype html><!-- Pages publish: v2.0 --><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Singularity v2.0</title><style>
 :root{color-scheme:dark;font-family:system-ui,'Noto Sans JP',sans-serif;background:#0c1220;color:#edf3ff}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1050px;margin:auto;padding:24px 14px 60px}h1{margin:4px 0}p,small{color:#adbed5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.panel{background:#172338;border:1px solid #34455f;border-radius:15px;padding:17px;margin:12px 0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#d6e2f2}input,select{width:100%;background:#0e1728;border:1px solid #52647e;border-radius:8px;padding:10px;color:white;font:inherit}label.check{flex-direction:row;align-items:center}label.check input{width:auto}.wide{grid-column:1/-1}.result{font-size:clamp(26px,5vw,44px);font-weight:800;color:#91d7ff}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{padding:6px 8px;background:#293c59;border-radius:7px;font-variant-numeric:tabular-nums}.reliability{background:#2b2635;border:1px solid #c8a5ed;border-radius:10px;padding:14px;margin:12px 0;color:#f0e5ff}.reliability ul{margin:8px 0 0;padding-left:20px}.reliability li{margin:5px 0}.warn{background:#40311f;border-left:3px solid #ffd184;padding:12px;border-radius:6px;color:#ffe2a6}details{margin-top:12px}summary{cursor:pointer}pre{white-space:pre-wrap;word-break:break-word;font-size:12px;color:#c4d4e9}button{background:#80c5ff;color:#061223;border:0;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer}@media(max-width:700px){.grid{grid-template-columns:1fr}}
 #battleStatePanel button{min-height:44px;margin:4px 3px 4px 0;padding:8px 12px;cursor:pointer}#battleStatePanel button:focus-visible,#useIronRoller:focus-visible{outline:3px solid #91d7ff;outline-offset:2px}#battleStatus{overflow-wrap:anywhere}#battleHistory{max-height:190px;overflow:auto}#battleObservedDamage{max-width:100%!important}@media(max-width:700px){.wrap{padding:14px 10px 40px}.panel{padding:12px}.fields{grid-template-columns:1fr}#battleStatePanel button{width:100%;margin:4px 0}#battleStatePanel label{width:100%}}
 .move-picker #conditionalPowerPanel:not([hidden]){display:block;margin-top:12px;padding:12px 14px;border:1px solid #d6dce6;border-radius:12px;background:#f5f7fb;color:#34465d}.move-picker #conditionalPowerPanel .checkline{display:flex;align-items:center;gap:10px;font-weight:700}.move-picker #conditionalPowerPanel input[type=checkbox]{width:22px;height:22px;flex-shrink:0;accent-color:#cf3858}.move-picker #conditionalPowerPanel small{display:block;margin-top:8px;line-height:1.6}</style><style>
@@ -467,7 +467,7 @@ window.ChlohaSpriteIds={"dragonite":149,"tyranitar":248,"garchomp":445,"venusaur
  const el=id=>document.getElementById(id);
  const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
  const app=node('main','lab');app.id='app';document.body.append(app);
- app.innerHTML=`<header class="lab-header"><a class="brand" href="#app" data-no-translate aria-label="Singularity"><img class="brand-logo" src="./assets/singularity/header.webp?v=1.1.0" alt="Singularity" width="300" height="100" decoding="async"></a><span class="version" data-no-translate>v1.2.3</span></header>
+ app.innerHTML=`<header class="lab-header"><a class="brand" href="#app" data-no-translate aria-label="Singularity"><img class="brand-logo" src="./assets/singularity/header.webp?v=1.1.0" alt="Singularity" width="300" height="100" decoding="async"></a><span class="version" data-no-translate>v2.0</span></header>
  <div class="lab-intro"><div><h1 data-no-translate>Singularity</h1><p class="product-description" data-singularity="description" data-no-translate>ポケモン ダメージ計算機</p></div><p class="release-note" data-singularity="scope" data-no-translate>対応範囲と制限をご確認ください。実機精度・収録・習得技には未検証の項目があります。</p></div>
  <nav class="quick-nav" aria-label="計算機の操作"><a href="#attackerCard">攻撃側</a><button id="swapSides" type="button" aria-label="攻撃側と防御側を入れ替える">⇄ 攻守を入れ替え</button><a href="#defenderCard">防御側</a><a href="#resultCard">結果 ↓</a></nav>
  <section class="board-quick" aria-label="盤面の基本設定"><div class="board-quick-heading"><div><strong>盤面の基本設定</strong><small>天候・フィールド・壁はここから変更</small></div><button type="button" id="resetBoard" aria-label="天候・フィールド・壁をなしに戻す">盤面をリセット</button></div><div id="boardControls" class="board-controls"></div><p id="boardSummary" class="board-summary" aria-live="polite"></p></section>
@@ -478,7 +478,7 @@ window.ChlohaSpriteIds={"dragonite":149,"tyranitar":248,"garchomp":445,"venusaur
  <details class="utility" id="inputSettings"><summary>入力モード・手動ステータス</summary><div id="modeControls" class="advanced-fields"></div><p>能力ポイント方式：各0〜32、合計66以内。空欄は0。自動反映オフでは実数値・タイプ・威力を編集できます。</p><div id="manualFields" class="advanced-fields"></div><p id="manualNote">選択した技の固有効果は手入力でも維持します。技に合う分類・威力・参照能力を確認してください。</p></details>
  <details class="utility" id="battleDetails"><summary>実測ダメージ・盤面の引き継ぎ</summary><div id="battleMount"></div></details>
  <details class="utility" id="auditDetails"><summary>検証状況・計算モデルの注意</summary><div id="auditMount"></div><p>373件・技335件は候補を含みます。技の習得可否は保証しません。未対応の特性は計算を停止します。複雑な相互作用・テラスタル・実機の丸め順序は未検証です。</p><p>ポケモン画像：PokeAPI / Pokémon sprites。画像を取得できない場合も計算できます。</p></details>
- <p class="dbnote" id="versionProvenance">バージョンについて：画面の「v1.2.3」は公開UI版です。計算コアの内部API識別子は「v1.2」です。公開UI版とは別管理であり、実機精度の検証完了を意味しません。v0.184の自動回帰監査、体重依存技4種類と連続技のブラウザ検証およびShowdown差分テストは合格済みです。連続技のマルチスケイル処理など一部条件は未対応です。Showdownを計算仕様の検証基準とし、Pokémon Champions固有の仕様差異が確認された場合は個別に対応します。</p>
+ <p class="dbnote" id="versionProvenance">バージョンについて：画面の「v2.0」は公開UI版です。計算コアの内部API識別子は「v1.2」です。公開UI版とは別管理であり、実機精度の検証完了を意味しません。v0.184の自動回帰監査、体重依存技4種類と連続技のブラウザ検証およびShowdown差分テストは合格済みです。連続技のマルチスケイル処理など一部条件は未対応です。Showdownを計算仕様の検証基準とし、Pokémon Champions固有の仕様差異が確認された場合は個別に対応します。</p>
  <footer class="lab-footer"><strong data-no-translate>Singularity</strong><span data-singularity="credit" data-no-translate>開発元：Chloha Labs</span><span>非公式検証ツール · 入力はブラウザ内で処理</span></footer>
  <aside class="mobile-result" aria-label="計算結果の要約"><a href="#resultCard"><span id="miniDamage">—</span><small class="mini-summary"><span id="miniPercent"></span><b id="miniVerdict"></b></small></a><div class="mini-track"><span id="miniGauge"></span></div></aside>`;
 
@@ -1518,5 +1518,232 @@ refreshItemConditions();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init);
   else init();
+})();
+</script><script data-smart-controls-prototype>
+(() => {
+ const input = document.getElementById('conditionalPower');
+ const panel = document.getElementById('conditionalPowerPanel');
+ if (!input || !panel) return;
+ const label = input.closest('label');
+ const automatic = new Set(['knockOff','facade','hex','infernalParade','venoshock','barbBarrage']);
+ const half = new Set(['knockOff','gravApple']);
+ const available = () => !panel.hidden && Object.hasOwn(conditionalPowerMechanics, window.ChlohaMoveMechanic);
+ const group = document.createElement('div');
+ group.dataset.noTranslate = '';
+ group.id = 'smart-conditionalPower';
+ group.setAttribute('role', 'group');
+ group.style.cssText = 'display:flex;gap:8px;margin:8px 0';
+ const buttons = [false,true].map(value => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = value ? '×2' : '×1';
+  button.dataset.smartValue = String(value);
+  button.style.cssText = 'min-width:64px;min-height:44px';
+  button.addEventListener('click', () => {
+   if (!available() || input.checked === value) return;
+   input.checked = value;
+   input.dispatchEvent(new Event('input',{bubbles:true}));
+   refresh();
+  });
+  group.append(button);
+  return button;
+ });
+ panel.append(group);
+ function refresh() {
+  const active = available();
+  const mount = label.parentElement;
+  if (group.parentElement !== mount) label.after(group);
+  buttons[1].textContent = half.has(window.ChlohaMoveMechanic) ? '×1.5' : '×2';
+  group.style.display = active ? 'flex' : 'none';
+  // Preserve the translated condition label and native checkbox for accessibility.
+  // Automatic conditions remain inside the existing manual-override details.
+  label.style.display = '';
+  group.dataset.automatic = String(automatic.has(window.ChlohaMoveMechanic));
+  group.setAttribute('aria-label', document.getElementById('conditionalPowerLabel').textContent);
+  buttons.forEach((button,index) => {
+   const selected = input.checked === Boolean(index);
+   button.setAttribute('aria-pressed',String(selected));
+   button.style.fontWeight = selected ? '700' : '400';
+   button.style.outline = selected ? '2px solid currentColor' : '';
+  });
+ }
+ for (const event of ['input','change','md:controls-restored','chloha:localechange'])
+  document.addEventListener(event,()=>queueMicrotask(refresh));
+ refresh();
+ // Reuse the existing localized count buttons mounted by locale-quality-v0188.js.
+ // Adaptive UI: numeric quick choices delegate to the original item selector.
+ // Keep exact item identity for Fling, Knock Off, speed and conditional effects.
+ const item = document.getElementById('attItem');
+ const category = document.getElementById('category');
+ if(item && category){
+  const quick=document.createElement('div');
+  quick.id='smart-item-quick';
+  quick.dataset.noTranslate='';
+  quick.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:8px 0';
+  const typeItems={"ノーマル":"silkscarf","ほのお":"charcoal","みず":"mysticwater","でんき":"magnet","くさ":"miracleseed","こおり":"nevermeltice","かくとう":"blackbelt","どく":"poisonbarb","じめん":"softsand","ひこう":"sharpbeak","エスパー":"twistedspoon","むし":"silverpowder","いわ":"hardstone","ゴースト":"spelltag","ドラゴン":"dragonfang","あく":"blackglasses","はがね":"metalcoat","フェアリー":"fairyfeather"};
+  const choices=[
+   ['×1',()=> 'none'],
+   ['×1.1',()=>category.value==='physical'?'muscleband':'wiseglasses'],
+   ['×1.2',()=>typeItems[window.ChlohaLastCalculation?.r.effectiveMoveType||document.getElementById('moveType').value]],
+   ['×1.3',()=> 'lifeOrb'],
+   ['×1.5',()=>category.value==='physical'?'choiceBand':'choiceSpecs'],
+   ['×2',()=>pokemonById.get(document.getElementById('dbAttPokemon').value)?.name==='ピカチュウ'?'lightball':undefined]
+  ];
+  const buttons=choices.map(([name,resolve])=>{
+   const b=document.createElement('button');
+   b.type='button';b.textContent=name;b.dataset.smartMultiplier=name;
+   b.style.cssText='min-height:44px;min-width:58px';
+   b.addEventListener('click',()=>{
+    const id=resolve();
+    if(!Array.from(item.options).some(o=>o.value===id&&!o.disabled))return;
+    item.value=id;item.dispatchEvent(new Event('input',{bubbles:true}));
+   });
+   quick.append(b);return {b,resolve};
+  });
+  const itemLabel=item.closest('label');
+  const detail=document.createElement('details');
+  detail.id='smart-item-details';
+  const summary=document.createElement('summary');
+  const selected=document.createElement('span');
+  summary.append(selected);
+  itemLabel.before(quick,detail);
+  detail.append(summary,itemLabel);
+  // Keep the selected exact item visible even while the full list is folded.
+  const syncSummary=()=>{selected.textContent=item.selectedOptions[0]?.textContent||'';};
+  for(const event of ['input','change','md:controls-restored','chloha:localechange'])
+   document.addEventListener(event,()=>queueMicrotask(syncSummary));
+  syncSummary();
+  const sync=()=>{
+   const valid=['physical','special'].includes(category.value);
+   quick.hidden=!valid;
+   quick.style.display=valid?'flex':'none';
+   for(const {b,resolve} of buttons){
+    const option=Array.from(item.options).find(o=>o.value===resolve());
+    b.disabled=!option||option.disabled;
+    b.title=option?.textContent||'';
+    b.setAttribute('aria-pressed',String(item.value===resolve()));
+   }
+  };
+  for(const event of ['input','change','md:controls-restored','chloha:localechange'])
+   document.addEventListener(event,()=>queueMicrotask(sync));
+  sync();
+ }
+ // Adaptive UI: hide only redundant, automatically populated type/category fields.
+ // Keep manual mode and all original input values intact.
+ const autoMode=document.getElementById('dbAuto');
+ const redundantIds=['moveType','category','attType1','attType2','defType1','defType2'];
+ const redundant=redundantIds.map(id=>document.getElementById(id)?.closest('label')).filter(Boolean);
+ const style=document.createElement('style');
+ style.textContent='[data-smart-auto-hidden]{display:none!important}@media(max-width:480px){#smart-item-quick{display:grid!important;grid-column:1/-1;box-sizing:border-box;width:100%;min-width:0;max-width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important}#smart-item-quick[hidden]{display:none!important}#smart-item-quick button{box-sizing:border-box;min-width:0!important;max-width:100%;width:100%;min-height:44px;padding:4px 2px!important;margin:0!important;font-size:clamp(11px,3.5vw,14px);white-space:normal;overflow-wrap:anywhere}#smart-item-details{min-width:0;max-width:100%}#smart-item-details select{max-width:100%}}';
+ document.head.append(style);
+ const syncAuto=()=>redundant.forEach(label=>label.toggleAttribute('data-smart-auto-hidden',Boolean(autoMode?.checked)));
+ for(const event of ['input','change','md:controls-restored','chloha:localechange'])
+  document.addEventListener(event,()=>queueMicrotask(syncAuto));
+ syncAuto();
+ // Smart Activation: a direct user selection may suggest poison, but never
+ // overwrite an explicit conflicting status or a restored saved state.
+ const ability = document.getElementById('attAbility');
+ const status = document.getElementById('mdAttStatus');
+ if (ability && status && typeof window.mdApplyStatuses === 'function') {
+  let previous = ability.value;
+  document.addEventListener('input', event => {
+   if (event.target !== ability) return;
+   const changed = previous !== ability.value;
+   previous = ability.value;
+   if (!event.isTrusted || !changed || ability.value !== 'toxicBoost' || status.value !== 'none') return;
+   status.value = 'poison';
+   // Use the existing status handler, which synchronizes flags and renders.
+   status.dispatchEvent(new Event('input',{bubbles:true}));
+  }, true);
+  for (const event of ['md:controls-restored','chloha:localechange','change','input'])
+   document.addEventListener(event,()=>queueMicrotask(()=>{previous=ability.value;}));
+ }
+
+ // Smart Results: reuse the existing result card and mobile summary.
+ const output=document.getElementById('output');
+ const resultMount=document.getElementById('resultMount');
+ if(output&&resultMount){
+  const comparison=document.createElement('div');
+  comparison.id='smart-result-comparison';
+  comparison.dataset.noTranslate='';
+  comparison.style.cssText='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0';
+  const rows=[false,true].map(critical=>{
+   const cell=document.createElement('div');
+   cell.style.cssText='border:1px solid currentColor;border-radius:8px;padding:8px;min-width:0';
+   const label=document.createElement('strong'),value=document.createElement('div');
+   const ko=document.createElement('div');
+   ko.dataset.smartKo=String(critical);
+   cell.append(label,value,ko);comparison.append(cell);
+   value.dataset.smartCritical=String(critical);
+   return {critical,label,value,ko};
+  });
+  resultMount.append(comparison);
+  const mobile=document.querySelector('.mobile-result');
+  const mobileCompare=document.createElement('div');
+  mobileCompare.id='smart-mobile-comparison';
+  mobileCompare.style.cssText='font-size:11px;line-height:1.4;overflow-wrap:anywhere';
+  mobileCompare.dataset.noTranslate='';
+  mobile?.append(mobileCompare);
+  const share=document.createElement('button');
+  share.type='button';share.id='smart-copy-comparison';
+  share.textContent='⧉ Normal / Critical';
+  share.dataset.noTranslate='';
+  const copyStatus=document.createElement('span');
+  copyStatus.setAttribute('role','status');copyStatus.dataset.noTranslate='';
+  copyStatus.id='smart-copy-status';
+  comparison.after(share,copyStatus);
+  let shareText='';
+  share.addEventListener('click',async()=>{
+   if(!shareText)return;
+   try{await navigator.clipboard.writeText(shareText);share.dataset.copyState='success';copyStatus.textContent='✓';}
+   catch{share.dataset.copyState='failure';copyStatus.textContent='✕';}
+  });
+  const mobileStyle=document.createElement('style');
+  mobileStyle.textContent='@media(max-width:700px){.lab{padding-bottom:160px}.mobile-result{box-sizing:border-box;max-width:100%}}';
+  document.head.append(mobileStyle);
+  const words={ja:['通常','急所'],en:['Normal','Critical'],ko:['일반','급소'],'zh-Hans':['普通','击中要害'],'zh-Hant':['普通','擊中要害'],'es-LA':['Normal','Crítico'],fr:['Normal','Critique'],de:['Normal','Volltreffer'],it:['Normale','Brutto colpo'],es:['Normal','Crítico']};
+  function updateComparison(){
+   const last=window.ChlohaLastCalculation;
+   comparison.hidden=true;share.disabled=true;shareText='';mobileCompare.textContent='';delete share.dataset.copyState;copyStatus.textContent='';
+   if(output.hidden||!last)return;
+   const lang=window.ChlohaLocale?.get()||'ja';
+   const labels=words[lang]||words.en;
+   try{
+    const a=last.a;
+    const multi=window.ChlohaMultiHitMove||null;
+    const options={shellSideArmStats:window.ChlohaShellSideArmStats,beatUpStats:a.moveMechanic==='beatUpManual'?document.getElementById('beatUpStats').value:'',multiHitMove:multi,specialMultiHitMove:window.ChlohaSpecialMultiHitMove||null,dragonDartsHits:multi==='ドラゴンアロー'?document.getElementById('dragonDartsHits').value:'2'};
+    for(const row of rows){
+     const r=window.ChlohaDamageCalculator.calculate({...a,critical:row.critical},options);
+     const lo=Math.min(...r.rolls),hi=Math.max(...r.rolls);
+     row.label.textContent=labels[Number(row.critical)];
+     row.value.textContent=lo+'–'+hi+' · '+(lo/a.hp*100).toFixed(1)+'–'+(hi/a.hp*100).toFixed(1)+'%';
+     const chance=r.koProbability??r.rolls.filter(d=>d>=a.currentHp).length/r.rolls.length;
+     row.ko.textContent='KO · '+(chance*100).toFixed(2)+'%';
+    }
+    comparison.hidden=false;
+    const lines=rows.map(row=>row.label.textContent+' '+row.value.textContent+' · '+row.ko.textContent);
+    mobileCompare.textContent=lines.join(' / ');
+    shareText=['Singularity',...lines,'※ '+(document.getElementById('reliabilityTitle')?.textContent||'')].join('\n');
+    share.textContent='⧉ '+labels.join(' / ');
+    share.disabled=false;
+    const rollBox=document.getElementById('rolls');
+    if(rollBox){
+     const current=last.r;
+     [...rollBox.children].forEach((node,i)=>{
+      const lethal=current.rolls[i]>=a.currentHp;
+      node.toggleAttribute('data-smart-lethal',lethal);
+      node.style.fontWeight=lethal?'700':'';
+      node.style.outline=lethal?'1px solid currentColor':'';
+     });
+    }
+   }catch{comparison.hidden=true;share.disabled=true;shareText='';mobileCompare.textContent='';}
+  }
+  let pending=false;
+  const schedule=()=>{if(pending)return;pending=true;queueMicrotask(()=>{pending=false;updateComparison();});};
+  new MutationObserver(schedule).observe(output,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['hidden']});
+  document.addEventListener('chloha:localechange',schedule);
+  updateComparison();
+ }
+
 })();
 </script></body></html>

@@ -1,5 +1,5 @@
 {
-  "source_sha": "2888dc46a418f56bc45710a474ea48ece05e9ec0",
+  "source_sha": "1057d77f344ccbedaacca2d8f14f3d906db35d6f",
   "files": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "ability-data-v0184.js": "6b18b04105a569964a09e0457980440818b42e670e05a1c342dcfc92eaf63080",
@@ -15,7 +15,7 @@
     "damage-engine-v0184.js": "11d59b5d36e75dee53b2403adf8f07a906f0b7a81bde8214b5fa3919c85b9f35",
     "damage-ui-adapter-v0184.js": "ca5f965814a60ed3cedfcc25db96c9164bf49c6db6d8f06bb7c67cfd4fc8cb8e",
     "i18n.js": "1bfca44cd1b8bbcbe9952aeadf73f5d0cef488cb12dddf330346b32827cf088c",
-    "index.html": "c40bd2d6e64e66c122a962f35eedfb61dcdb88c5554faa090560552680c7c828",
+    "index.html": "18a18f9dd715ce6fe2867dbcf3e6243acf0c0a0379ce36f02942fc86bca2934c",
     "locale-catalog.js": "d5a82767d0d305db5d73a4670f40edd4cc6eb5ebf71c6880b1184dda7e35369f",
     "locale-es-la-data-v110.js": "ec2abb293ff23461910697c556743d6842d6095ff892361cb6e69432c15904ea",
     "locale-es-la-v110.js": "09272fc0751df3ce2a032b3cebc76c89d52b69037808e683e52e07403259295b",
@@ -37,7 +37,7 @@
     "persistence-v0188.js": "b16ab439e20bc9388d7bc18402dd438786315325959e20417ce13593f59f56d0",
     "pokemon-weights-v0181.js": "3efc6050a98b860c40496eaca6912771fa92fab0645d0fa430997eb5c8652f73",
     "portrait-alt-v0188.js": "59db733dd18fca80c1802661ce7fc464c96feaec5ec0105e3086b5c9853e9acc",
-    "release.json": "fbc61ce37757038fb3cb34dc6d71dcdbdf55c2468254b2d1a7528d1e9af44f01",
+    "release.json": "3596de87388d0694023579988340166eb0b846b5b0da1b7af47f735d4b4beab1",
     "singularity-v0187.css": "9764687d93fecdbe110c3c5ada0e02b61a33ab3cd56933e65028f78ff1ab585b",
     "variable-power.js": "754675fe0475826849d328a6094d33250205fc9cc6003fb0fa78a03f3360830e",
     "weight-power.js": "ccf11e17677b68556bf80072f85dc1f12452137bd606fd75218408d171f48916"
