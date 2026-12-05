@@ -1621,6 +1621,7 @@ refreshItemConditions();
     const option=Array.from(item.options).find(o=>o.value===resolve());
     b.disabled=!option||option.disabled;
     b.title=option?.textContent||'';
+    b.textContent=b.dataset.smartMultiplier+(option?' · '+option.textContent:(b.dataset.smartMultiplier==='×2'?' · '+(contextualItems.attItem.find(o=>o.value==='lightball')?.textContent||''):''));
     b.setAttribute('aria-pressed',String(item.value===resolve()));
    }
   };
@@ -1628,6 +1629,23 @@ refreshItemConditions();
    document.addEventListener(event,()=>queueMicrotask(sync));
   sync();
  }
+ // Keep Assault Vest discoverable even for physical moves; native engine decides applicability.
+ const installVest=()=>{
+  const quick=document.getElementById('defItemQuick');
+  const source=document.getElementById('defItem');
+  if(!quick||!source)return;
+  const exposeVest=()=>{
+   if([...quick.options].some(o=>o.value==='assaultVest'))return;
+   const original=[...source.options,...contextualItems.defItem].find(o=>o.value==='assaultVest');
+   if(!original)return;
+   quick.add(new Option(original.textContent+' (×1.5)', 'assaultVest'),1);
+   quick.value=source.value;
+  };
+  new MutationObserver(exposeVest).observe(quick,{childList:true});
+  exposeVest();
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installVest,{once:true});
+ else installVest();
  // Adaptive UI: hide only redundant, automatically populated type/category fields.
  // Keep manual mode and all original input values intact.
  const autoMode=document.getElementById('dbAuto');
