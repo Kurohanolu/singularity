@@ -1707,6 +1707,7 @@ refreshItemConditions();
  const redundant=redundantIds.map(id=>document.getElementById(id)?.closest('label')).filter(Boolean);
  const style=document.createElement('style');
  style.textContent='[data-smart-defense-field]{grid-column:1/-1!important;min-width:0!important}#smart-item-quick,#smart-defense-items{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%;gap:4px!important}#smart-item-quick button,#smart-defense-items button{min-width:0!important;min-height:58px!important;padding:4px 1px!important;font-size:12px!important;white-space:nowrap!important}#smart-item-quick button[aria-pressed=true],#smart-defense-items button[aria-pressed=true]{border-color:#ec4899!important;box-shadow:inset 0 0 0 1px #ec4899}#smart-item-quick button img,#smart-defense-items button img{width:28px!important;height:28px!important}[data-smart-auto-hidden]{display:none!important}@media(max-width:480px){#smart-item-quick{display:grid!important;grid-column:1/-1;box-sizing:border-box;width:100%;min-width:0;max-width:100%;gap:4px!important}#smart-item-quick[hidden]{display:none!important}#smart-item-quick button,#smart-defense-items button{box-sizing:border-box;min-width:0!important;max-width:100%;width:100%;min-height:64px;padding:4px 2px!important;margin:0!important;font-size:clamp(11px,3.5vw,14px);white-space:normal;overflow-wrap:anywhere}#smart-item-details{min-width:0;max-width:100%}#smart-item-details select{max-width:100%}}';
+ style.textContent+=' .singularity .setting-group{background:var(--sg-surface-raised);color:var(--sg-text);border-color:var(--sg-border)}.singularity .setting-group label{color:var(--sg-muted)}';
  document.head.append(style);
  const syncAuto=()=>redundant.forEach(label=>label.toggleAttribute('data-smart-auto-hidden',Boolean(autoMode?.checked)));
  for(const event of ['input','change','md:controls-restored','chloha:localechange'])
@@ -1730,6 +1731,102 @@ refreshItemConditions();
   for (const event of ['md:controls-restored','chloha:localechange','change','input'])
    document.addEventListener(event,()=>queueMicrotask(()=>{previous=ability.value;}));
  }
+
+
+ // Mega form shortcuts use explicit pairs from the approved roster.
+ const megaPairs=[["charizard","mega_charizard_x","charizarditex"],["charizard","mega_charizard_y","charizarditey"],["venusaur","mega_venusaur","venusaurite"],["blastoise","mega_blastoise","blastoisinite"],["meganium","mega_meganium","meganiumite"],["feraligatr","mega_feraligatr","feraligite"],["roster_v0105_030","mega_absol_z","absolitez"],["garchomp","mega_garchomp_z","garchompitez"],["roster_v0105_031","mega_lucario_z","lucarionitez"],["gw091_06","mega_salamence","salamencite"],["roster_v0103_04","mega_golisopod","golisopite"],["roster_v0103_15","mega_baxcalibur","baxcalibrite"],["gw091_02","gw091_01","gengarite"],["dragonite","gw091_03","dragoninite"],["gw091_05","gw091_04","metagrossite"],["gw091_08","gw091_07","raichunitey"],["gw091_10","gw091_09","starminite"],["gw092_05","gw092_06","emboarite"],["garchomp","gw092_17","garchompite"],["gw092_20","gw092_21","swampertite"],["gw092_22","gw092_23","gardevoirite"],["gw092_26","gw092_27","staraptite"],["gw091_22","gw092_29","greninjite"],["gw091_19","gw092_30","scizorite"],["candidate093_07","candidate093_08","gyaradosite"],["candidate093_11","candidate093_12","slowbronite"],["candidate093_13","candidate093_14","ampharosite"],["candidate093_15","candidate093_16","heracronite"],["candidate093_21","candidate093_22","mawilite"],["candidate093_23","candidate093_24","aggronite"],["candidate093_25","candidate093_26","medichamite"],["candidate093_27","candidate093_28","altarianite"],["candidate093_29","candidate093_30","abomasite"],["candidate093_38","v097_001","excadrite"],["roster_v0105_026","v097_002","eelektrossite"],["roster_v0105_027","v097_003","pyroarite"],["roster_v0105_028","v097_004","scovillainite"],["candidate093_03","mega_clefable_v0101","clefablite"],["roster_v0104_042","roster_v0104_001","beedrillite"],["roster_v0104_043","roster_v0104_002","pidgeotite"],["gw091_08","roster_v0104_003","raichunitex"],["roster_v0104_044","roster_v0104_004","alakazite"],["roster_v0104_045","roster_v0104_005","victreebelite"],["roster_v0104_046","roster_v0104_006","kangaskhanite"],["roster_v0104_047","roster_v0104_007","pinsirite"],["roster_v0104_048","roster_v0104_008","aerodactylite"],["candidate093_18","roster_v0104_009","skarmorite"],["roster_v0104_049","roster_v0104_010","houndoominite"],["tyranitar","roster_v0104_011","tyranitarite"],["roster_v0104_050","roster_v0104_012","sceptilite"],["roster_v0105_002","roster_v0104_013","blazikenite"],["roster_v0105_001","roster_v0104_014","manectite"],["gw092_09","roster_v0104_015","chesnaughtite"],["gw092_10","roster_v0104_016","delphoxite"],["roster_v0105_029","roster_v0104_017","floettite"],["roster_v0105_003","roster_v0104_018","lopunnite"],["roster_v0105_004","roster_v0104_019","sablenite"],["roster_v0105_005","roster_v0104_020","sharpedonite"],["roster_v0105_006","roster_v0104_021","cameruptite"],["roster_v0105_007","roster_v0104_022","banettite"],["roster_v0105_008","roster_v0104_023","chimechite"],["roster_v0105_009","roster_v0104_024","glalitite"],["roster_v0105_010","roster_v0104_025","galladite"],["roster_v0105_011","roster_v0104_026","froslassite"],["roster_v0105_012","roster_v0104_027","audinite"],["roster_v0105_013","roster_v0104_028","scolipite"],["roster_v0105_014","roster_v0104_029","scraftinite"],["candidate093_40","roster_v0104_030","chandelurite"],["roster_v0105_015","roster_v0104_031","golurkite"],["roster_v0105_016","roster_v0104_032","meowsticite"],["roster_v0105_017","roster_v0104_033","meowsticite"],["roster_v0105_018","roster_v0104_034","malamarite"],["roster_v0105_019","roster_v0104_035","barbaracite"],["roster_v0105_020","roster_v0104_036","dragalgite"],["roster_v0105_021","roster_v0104_037","hawluchanite"],["roster_v0105_022","roster_v0104_038","crabominite"],["roster_v0105_023","roster_v0104_039","drampanite"],["roster_v0105_024","roster_v0104_040","falinksite"],["roster_v0105_025","roster_v0104_041","glimmoranite"],["roster_v0105_030","mega-absol","absolite"],["roster_v0105_031","mega-lucario","lucarionite"],["steelix","mega-steelix","steelixite"],["latias","latiasmega","latiasite"],["latios","latiosmega","latiosite"],["heatran","heatranmega","heatranite"],["tatsugiri","tatsugiricurlymega","tatsugirinite"],["tatsugiridroopy","tatsugiridroopymega","tatsugirinite"],["tatsugiristretchy","tatsugiristretchymega","tatsugirinite"]];
+ const megaWords={ja:'メガ',en:'Mega',fr:'Méga',de:'Mega',es:'Mega','es-LA':'Mega',it:'Mega',ko:'메가','zh-Hans':'超级进化','zh-Hant':'超級進化'};
+ function installMega(){
+  const states={};
+  for(const side of ['att','def']){
+   const select=document.getElementById(side==='att'?'dbAttPokemon':'dbDefPokemon');
+   const item=document.getElementById(side+'Item');
+   const mount=document.getElementById(side+'Search')?.closest('label');
+   if(!select||!item||!mount||document.getElementById(side+'SmartMega'))continue;
+   const wrap=document.createElement('div');wrap.id=side+'SmartMega';wrap.dataset.noTranslate='';
+   wrap.style.cssText='display:flex;gap:4px;flex-wrap:wrap;margin:4px 0';
+   mount.after(wrap);
+   const storageKey='singularity.mega.restore.v1.'+side;
+   let saved=null;
+   try{
+    const raw=window.localStorage.getItem(storageKey);
+    if(raw&&raw.length<2048){
+     const record=JSON.parse(raw);
+     if(Number.isSafeInteger(record.savedAt)&&record.savedAt<=Date.now()&&Date.now()-record.savedAt<=30*86400000&&megaPairs.some(p=>p[0]===record.base&&p[1]===record.current)&&typeof record.item==='string'&&typeof record.ability==='string')saved=record;
+    }
+   }catch{}
+   const persist=()=>{try{if(saved)window.localStorage.setItem(storageKey,JSON.stringify({...saved,savedAt:Date.now()}));else window.localStorage.removeItem(storageKey);}catch{}};
+   let switching=false;
+   const available=id=>[...select.options].some(o=>o.value===id&&!o.disabled);
+   const itemAvailable=id=>[...item.options].some(o=>o.value===id&&!o.disabled);
+   const emit=el=>{el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));};
+   const sync=()=>{
+    const id=select.value,active=megaPairs.find(p=>p[1]===id);
+    const base=active?active[0]:id;
+    if(saved&&saved.current!==id&&!switching){saved=null;persist();}
+    const choices=megaPairs.filter(p=>p[0]===base&&available(p[0])&&available(p[1])).sort((a,b)=>{
+     const rank=p=>/z$/.test(p[2])?2:/y$/.test(p[2])?1:0;
+     return rank(a)-rank(b);
+    });
+    const lang=window.ChlohaLocale?.get()||'ja';
+    const sig=JSON.stringify([id,lang,choices]);
+    if(wrap.dataset.signature===sig)return;
+    wrap.dataset.signature=sig;wrap.replaceChildren();wrap.hidden=!choices.length;
+    if(!choices.length)return;
+    const index=choices.findIndex(p=>p[1]===id);
+    const next=choices[index+1];
+    const target=next?next[1]:base;
+    const b=document.createElement('button');b.type='button';b.dataset.megaTarget=target;
+    b.textContent=megaWords[lang]||'Mega';
+    if(active&&choices.length>1)b.textContent+=' '+(index===0?'Ⅰ':'Ⅱ');
+    b.setAttribute('aria-pressed',String(Boolean(active)));
+    b.title=[...select.options].find(o=>o.value===target)?.textContent||target;
+    b.style.cssText='min-height:44px;padding:4px 12px;border-radius:8px;'+(active?'border-color:#ec4899;box-shadow:inset 0 0 0 1px #ec4899':'');
+    b.addEventListener('click',()=>{
+     if(select.value!==id||!available(target))return;
+     if(next&&!itemAvailable(next[2]))return;
+     const ability=document.getElementById(side+'Ability');
+     if(!active)saved={base,current:id,item:item.value,ability:ability?.value};
+     const restore=saved?.base===base?saved:null;
+     switching=true;
+     try{
+      if(saved)saved.current=target;
+      select.value=target;emit(select);
+      if(next){
+       item.value=next[2];emit(item);
+       // Select only a native, supported ability for this side. Never invent an effect.
+       const native=ability&&[...ability.options].filter(o=>o.value!=='none'&&!o.disabled&&!o.value.startsWith('unsupported:'));
+       if(native?.length===1){ability.value=native[0].value;emit(ability);}
+      }
+      else{
+       const original=restore&&itemAvailable(restore.item)?restore.item:'none';
+       if(itemAvailable(original)){item.value=original;emit(item);}
+       if(restore&&ability&&[...ability.options].some(o=>o.value===restore.ability&&!o.disabled)){ability.value=restore.ability;emit(ability);}
+       saved=null;
+      }
+     }finally{switching=false;persist();sync();}
+    });
+    wrap.append(b);
+   };
+   select.addEventListener('change',()=>{if(!switching&&saved?.current!==select.value){saved=null;persist();}});
+   document.getElementById('resetCalculation')?.addEventListener('click',()=>{saved=null;persist();});
+   for(const e of ['input','change','md:controls-restored','chloha:localechange'])document.addEventListener(e,()=>queueMicrotask(sync));
+   states[side]={get:()=>saved,set:record=>{saved=record;persist();},sync};
+   sync();
+  }
+  const swap=document.getElementById('swapSides');
+  if(swap&&states.att&&states.def){
+   let pending=null;
+   swap.addEventListener('click',()=>{pending=[states.att.get(),states.def.get()];},true);
+   swap.addEventListener('click',()=>{
+    if(!pending)return;
+    const [att,def]=pending;pending=null;
+    states.att.set(def);states.def.set(att);
+    states.att.sync();states.def.sync();
+   });
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installMega,{once:true});else installMega();
 
  // Smart Results: reuse the existing result card and mobile summary.
  const output=document.getElementById('output');
@@ -1790,7 +1887,8 @@ refreshItemConditions();
      row.label.textContent=labels[Number(row.critical)];
      row.value.textContent=lo+'–'+hi+' · '+(lo/a.hp*100).toFixed(1)+'–'+(hi/a.hp*100).toFixed(1)+'%';
      const chance=r.koProbability??r.rolls.filter(d=>d>=a.currentHp).length/r.rolls.length;
-     row.ko.textContent='KO · '+(chance*100).toFixed(2)+'%';
+     const excluded={ja:'対象外（ひんし）',en:'N/A (fainted)',fr:'N/A (K.O.)',de:'Nicht anwendbar (besiegt)',es:'No aplicable (debilitado)','es-LA':'No aplicable (debilitado)',it:'N/D (esausto)',ko:'해당 없음 (기절)','zh-Hans':'不适用（濒死）','zh-Hant':'不適用（瀕死）'};
+     row.ko.textContent='KO · '+(Number(a.currentHp)===0?(excluded[lang]||excluded.en):(chance*100).toFixed(2)+'%');
     }
     comparison.hidden=false;
     const lines=rows.map(row=>row.label.textContent+' '+row.value.textContent+' · '+row.ko.textContent);
@@ -1802,7 +1900,7 @@ refreshItemConditions();
     if(rollBox){
      const current=last.r;
      [...rollBox.children].forEach((node,i)=>{
-      const lethal=current.rolls[i]>=a.currentHp;
+      const lethal=Number(a.currentHp)>0&&current.rolls[i]>=a.currentHp;
       node.toggleAttribute('data-smart-lethal',lethal);
       node.style.fontWeight=lethal?'700':'';
       node.style.outline=lethal?'1px solid currentColor':'';
