@@ -1627,7 +1627,9 @@ refreshItemConditions();
   itemLabel.before(quick,detail);
   detail.append(summary,itemLabel);
   // Keep the selected exact item visible even while the full list is folded.
-  const syncSummary=()=>{selected.textContent=window.ChlohaLocale?.get()==='en'&&item.value==='none'?'None':item.selectedOptions[0]?.textContent||'';};
+  const syncSummary=()=>{const english=(window.ChlohaLocale?.get()||document.documentElement.lang)==='en';const empty=english&&item.value==='none';selected.toggleAttribute('data-no-translate',empty);const value=empty?'None':item.selectedOptions[0]?.textContent||'';if(selected.textContent!==value)selected.textContent=value;};
+  document.addEventListener('DOMContentLoaded',syncSummary,{once:true});
+  new MutationObserver(syncSummary).observe(item,{childList:true,subtree:true,characterData:true});
   for(const event of ['input','change','md:controls-restored','chloha:localechange'])
    document.addEventListener(event,()=>queueMicrotask(syncSummary));
   syncSummary();
