@@ -116,7 +116,20 @@ body>div[role=status],body>main.wrap{display:none!important}body{margin:0;backgr
 .point-presets button:disabled{opacity:.45;cursor:not-allowed}
 .point-presets button.preset-reset{background:#fff;color:#6c7483}
 @media(max-width:700px){.pokemon-suggestions{top:65px}.point-presets{gap:4px}.point-presets button{min-height:38px;padding:7px 7px}}
-</style><style id="low-hp-ability-visibility">#lowHpAbilityForceLabel[hidden]{display:none!important}#lowHpAbilityForceLabel{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:10px;padding:12px 14px;border:1px solid #e4b7c0;border-radius:10px;background:#fff4f6;color:#8f2c47;font-weight:700;font-size:13px;cursor:pointer}#lowHpAbilityForceLabel input{width:22px;height:22px;min-height:22px;flex:0 0 22px;accent-color:#c6414b}</style><meta name="application-name" content="Singularity"><meta name="theme-color" content="#08080d"><meta name="description" content="Singularity — ポケモン ダメージ計算機。Chloha Labs。"><link rel="icon" type="image/png" sizes="64x64" href="./assets/singularity/favicon.png?v=1.1.0"><link rel="apple-touch-icon" sizes="180x180" href="./assets/singularity/apple-touch-icon.png?v=1.1.0"><link rel="stylesheet" href="./singularity-v0187.css?v=1.1.0&h=9764687d93fecdbe"></head><body class="singularity"><div role="status" style="margin:12px;padding:12px;border:1px solid #a77;border-radius:8px">v0.162：373件を登録（未内定・未検証候補を含む）。実機一致は未確認です。</div><main class="wrap"><section role="note" aria-label="プレリリースの注意" style="margin:12px;padding:14px;border:1px solid #d19c54;border-radius:10px;background:#302718;color:#ffe4b8"><strong>v0.162 Pre-Release 1 — 限定検証用</strong><p style="margin:7px 0">計算結果はPokémon Champions実機と未照合です。登録373件は候補であり、収録・習得技・ダメージ精度を保証しません。実戦の確定判断には使用しないでください。</p><p style="margin:7px 0">確認できた実測ダメージは、技・能力値・HP・天候・フィールドなどの条件とともに記録してください。個人情報・アカウントIDは記入不要です。</p></section><header><small>CHLOHA TOOLS / CHAMPIONS / PRE-RELEASE 1</small><aside style="border:1px solid #d5b67c;padding:12px;border-radius:10px;margin-bottom:15px;background:#302718"><strong>v0.162 検証中</strong>：登録373件。未内定ポケモンも残す方針です。技習得可否・実機ダメージ一致は未検証です。</aside><h1>Damage Lab</h1><section style="border:1px solid #d19c54;border-radius:12px;padding:12px;margin:16px 0;background:#342817;color:#ffe4b8"><strong>v0.162 開発版・精度未保証</strong><div style="font-size:13px;margin-top:5px">登録373件／技335件。未検証・名簿のみの候補を含みます。技習得可否・特性/道具の全補正・実機ダメージ一致は未検証です。対戦の確定判断に使用しないでください。</div><details style="margin-top:8px"><summary>データ検証状況</summary><div id="auditSummary">登録373件。個別データ照合は未完了。</div><p>収録データは継続照合中です。</p></details></section><p>Pokémon Champions向け計算機・検証版（実測一致未保証）</p></header><div class="warn">検証用エンジンです。Championsの能力ポイント方式に対応しましたが、ダメージ計算の実測一致は未確認です。未実装の特性・技・持ち物もあります。競技上の判断には使用しないでください。</div><section class="dbpanel" aria-label="ポケモン選択">
+</style><style id="low-hp-ability-visibility">#lowHpAbilityForceLabel[hidden]{display:none!important}#lowHpAbilityForceLabel{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:10px;padding:12px 14px;border:1px solid #e4b7c0;border-radius:10px;background:#fff4f6;color:#8f2c47;font-weight:700;font-size:13px;cursor:pointer}#lowHpAbilityForceLabel input{width:22px;height:22px;min-height:22px;flex:0 0 22px;accent-color:#c6414b}</style><meta name="application-name" content="Singularity"><meta name="theme-color" content="#08080d"><meta name="description" content="Singularity — ポケモン ダメージ計算機。Chloha Labs。"><link rel="icon" type="image/png" sizes="64x64" href="./assets/singularity/favicon.png?v=1.1.0"><link rel="apple-touch-icon" sizes="180x180" href="./assets/singularity/apple-touch-icon.png?v=1.1.0"><link rel="stylesheet" href="./singularity-v0187.css?v=1.1.0&h=9764687d93fecdbe"><style id="target-attack-style">
+#targetAttack:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0;padding:10px;border:1px solid #ab7197;border-radius:12px;background:rgba(201,80,158,.08)}
+#targetAttackTitle{grid-column:span 3;font-size:14px;color:#91205b}
+.singularity #targetAttackTitle,.singularity #targetAttack small{color:#ffc6ec}
+#targetAttack small{text-align:right;align-self:center;white-space:nowrap;color:#743a5c;font-variant-numeric:tabular-nums}
+#targetAttack small.over{color:#da3554;font-weight:800}
+#targetAttack label{display:flex;justify-content:flex-end;flex-direction:column;min-width:0;gap:3px;margin:0;font-size:12px;overflow-wrap:anywhere;color:inherit}
+#targetAttack :is(input,select){width:100%;min-width:0;min-height:44px;font-size:16px;text-align:center;padding:4px 2px}
+#targetAttack select{padding-inline-end:14px}
+#targetAttack input[id$=actual]{font-weight:800}
+#attPreviewattack.target-preview{white-space:normal;overflow-wrap:anywhere;border-color:#bd629e}
+#att-attack-row[hidden],#def-attack-row[hidden],#attMain label[hidden]{display:none!important}
+</style>
+</head><body class="singularity"><div role="status" style="margin:12px;padding:12px;border:1px solid #a77;border-radius:8px">v0.162：373件を登録（未内定・未検証候補を含む）。実機一致は未確認です。</div><main class="wrap"><section role="note" aria-label="プレリリースの注意" style="margin:12px;padding:14px;border:1px solid #d19c54;border-radius:10px;background:#302718;color:#ffe4b8"><strong>v0.162 Pre-Release 1 — 限定検証用</strong><p style="margin:7px 0">計算結果はPokémon Champions実機と未照合です。登録373件は候補であり、収録・習得技・ダメージ精度を保証しません。実戦の確定判断には使用しないでください。</p><p style="margin:7px 0">確認できた実測ダメージは、技・能力値・HP・天候・フィールドなどの条件とともに記録してください。個人情報・アカウントIDは記入不要です。</p></section><header><small>CHLOHA TOOLS / CHAMPIONS / PRE-RELEASE 1</small><aside style="border:1px solid #d5b67c;padding:12px;border-radius:10px;margin-bottom:15px;background:#302718"><strong>v0.162 検証中</strong>：登録373件。未内定ポケモンも残す方針です。技習得可否・実機ダメージ一致は未検証です。</aside><h1>Damage Lab</h1><section style="border:1px solid #d19c54;border-radius:12px;padding:12px;margin:16px 0;background:#342817;color:#ffe4b8"><strong>v0.162 開発版・精度未保証</strong><div style="font-size:13px;margin-top:5px">登録373件／技335件。未検証・名簿のみの候補を含みます。技習得可否・特性/道具の全補正・実機ダメージ一致は未検証です。対戦の確定判断に使用しないでください。</div><details style="margin-top:8px"><summary>データ検証状況</summary><div id="auditSummary">登録373件。個別データ照合は未完了。</div><p>収録データは継続照合中です。</p></details></section><p>Pokémon Champions向け計算機・検証版（実測一致未保証）</p></header><div class="warn">検証用エンジンです。Championsの能力ポイント方式に対応しましたが、ダメージ計算の実測一致は未確認です。未実装の特性・技・持ち物もあります。競技上の判断には使用しないでください。</div><section class="dbpanel" aria-label="ポケモン選択">
 <h2>ポケモン・技選択（v0.162）</h2><p class="dbnote">登録373件の候補を維持。未照合データも含むため、実機一致は保証しません。他の未検証フォルムは引き続き要照合。技候補の習得可否は未検証です。技の習得を保証しません。Lv50・個体値31固定、能力ポイント（各0〜32、合計66以内）から実数値を算出します。</p>
 <div class="dbgrid"><div><h3>⚔ 攻撃側</h3><div class="dbside">
 <label class="dbwide">ポケモン<select id="dbAttPokemon"></select></label><label class="dbwide">技<select id="dbMove"></select></label><label id="ragingBullFormPanel" hidden>レイジングブル：パルデアケンタロスのフォルム<select id="ragingBullForm"><option value="combat">コンバット種（かくとう）</option><option value="blaze">ブレイズ種（ほのお）</option><option value="aqua">ウォーター種（みず）</option></select></label><label id="auraWheelFormPanel" hidden>オーラぐるま：モルペコのフォルム<select id="auraWheelForm"><option value="full">まんぷくもよう（でんき）</option><option value="hangry">はらぺこもよう（あく）</option></select></label>
@@ -359,10 +372,10 @@ function applyDb(){
  window.ChlohaMultiHitMove=window.ChlohaMultiHit?.hitDistribution(m.name)?m.name:null;
  window.ChlohaSpecialMultiHitMove=window.ChlohaMultiHit?.specialMoveSpec(m.name)?m.name:null;
  syncConditionalPower();
- $('foulPlayInputs').hidden=mechanic!=='foulPlay'||!auto;
+
  if(!auto){$('dbStatus').textContent='手入力モード：実数値・タイプ・威力を編集できます。選択技の固有効果は維持します。';return;}
  checkedInt('level',50,50);
- const ae=checkedInt('dbAttEv',0,32),de=checkedInt('dbDefEv',0,32),dhe=checkedInt('dbDefHpEv',0,32),ahe=checkedInt('dbAttHpEv',0,32),ase=checkedInt('dbAttSpeedEv',0,32),dse=checkedInt('dbDefSpeedEv',0,32),fae=mechanic==='foulPlay'?checkedInt('dbFoulAttackEv',0,32):0;
+ const ae=checkedInt('dbAttEv',0,32),de=checkedInt('dbDefEv',0,32),dhe=checkedInt('dbDefHpEv',0,32),ahe=checkedInt('dbAttHpEv',0,32),ase=checkedInt('dbAttSpeedEv',0,32),dse=checkedInt('dbDefSpeedEv',0,32),fae=mechanic==='foulPlay'?ae:0;
  if((mechanic==='foulPlay'?0:ae)+ahe+ase>66||de+dhe+dse+fae>66)throw Error('能力ポイント合計は66以内');
  const astat=mechanic==='bodyPress'?'defense':m.category==='physical'?'attack':'specialAttack';
  const dstat=mechanic==='psyshock'?'defense':m.category==='physical'?'defense':'specialDefense';
@@ -372,7 +385,7 @@ function applyDb(){
    special:{attack:calcStat(a,'specialAttack',ae,$('dbAttNature').value),defense:calcStat(d,'specialDefense',de,$('dbDefNature').value)}
   };
  }else window.ChlohaShellSideArmStats=null;
- const atk=mechanic==='foulPlay'?calcStat(d,'attack',fae,$('dbFoulAttackNature').value):calcStat(a,astat,ae,$('dbAttNature').value);
+ const atk=mechanic==='foulPlay'?calcStat(d,'attack',fae,$('dbAttNature').value):calcStat(a,astat,ae,$('dbAttNature').value);
  const def=calcStat(d,dstat,de,$('dbDefNature').value),hp=calcStat(d,'hp',dhe,'neutral');
  assign('attSpeed',calcStat(a,'speed',ase,$('dbAttSpeedNature').value));assign('defSpeed',calcStat(d,'speed',dse,$('dbDefSpeedNature').value));
  const attMaxHp=calcStat(a,'hp',ahe,'neutral'),oldAttMax=window.ChlohaCurrentAttMaxHp,oldAttHp=Number($('attCurrentHp').value);
@@ -514,7 +527,7 @@ window.ChlohaSpriteIds={"dragonite":149,"tyranitar":248,"garchomp":445,"venusaur
  // Keep the old active-stat inputs as the stable bridge used by the v0.162 adapter.
  const bridge=node('div');bridge.id='legacyBridge';bridge.hidden=true;app.append(bridge);
  for(const id of ['dbAttEv','dbAttNature','dbDefEv','dbDefNature','dbDefHpEv'])bridge.append(el(id).closest('label'));
- el('defSupportMods').append(el('foulPlayInputs'));
+ bridge.append(el('foulPlayInputs'));
  el('resultMount').append(el('error'),el('output'));// Keep the existing critical control in the visible result header; its original event listener recalculates instantly.
  el('resultActions').append(el('criticalToggle'),el('copy'),el('useIronRoller'));
  el('battleMount').append(el('battleStatePanel'));
@@ -778,14 +791,23 @@ window.ChlohaSpriteIds={"dragonite":149,"tyranitar":248,"garchomp":445,"venusaur
  };
  function notify(message){el('uiNotice').textContent=message;}
  function syncBridge(){
+  const defender=models.def;
+  el('dbFoulAttackEv').value=defender.points.attack;
+  el('dbFoulAttackNature').value=defender.nature.attack;
   for(const side of ['att','def']){
    const m=models[side],k=activeStat(side),prefix=side==='att'?'dbAtt':'dbDef';
-   if(k!=='foulPlay'){el(prefix+'Ev').value=m.points[k];el(prefix+'Nature').value=m.nature[k];el(side==='att'?'attackStage':'defenseStage').value=m.rank[k];}
+   const owner=k==='foulPlay'?defender:m,stat=k==='foulPlay'?'attack':k;
+   el(prefix+'Ev').value=owner.points[stat];el(prefix+'Nature').value=owner.nature[stat];
+   el(side==='att'?'attackStage':'defenseStage').value=owner.rank[stat];
    el(side==='att'?'dbAttHpEv':'dbDefHpEv').value=m.points.hp;
    el(prefix+'SpeedEv').value=m.points.speed;el(prefix+'SpeedNature').value=m.nature.speed;
   }
  }
  function importBridge(id){
+  if(activeStat('att')==='foulPlay'&&id==='attackStage'){
+   models.def.rank.attack=Number(el(id).value);
+   return;
+  }
   for(const side of ['att','def']){
    const prefix=side==='att'?'dbAtt':'dbDef',m=models[side],k=activeStat(side);
    const field=k==='foulPlay'?null:k;
@@ -802,8 +824,7 @@ window.ChlohaSpriteIds={"dragonite":149,"tyranitar":248,"garchomp":445,"venusaur
   for(const side of ['att','def']){
    const m=models[side];
    if(Object.values(m.points).some(v=>!Number.isInteger(v)||v<0||v>32))throw Error('能力ポイントは0〜32の整数で入力してください');
-   // Foul Play's independent target Attack input replaces the model Attack allocation.
-   const total=Object.values(m.points).reduce((a,b)=>a+b,0)+(side==='def'&&activeStat('att')==='foulPlay'?Number(el('dbFoulAttackEv').value||0)-m.points.attack:0);
+   const total=Object.values(m.points).reduce((a,b)=>a+b,0);
    if(total>66)throw Error((side==='att'?'攻撃側':'防御側')+'の能力ポイント合計は66以内');
   }
  }
@@ -839,6 +860,9 @@ window.ChlohaSpriteIds={"dragonite":149,"tyranitar":248,"garchomp":445,"venusaur
   for(const k of keys){
    const b=node('button','stat-preview');b.type='button';b.id=side+'Preview'+k;
    b.addEventListener('click',()=>{
+    if(k==='attack'&&activeStat('att')==='foulPlay'){
+     el(el('dbAuto').checked?'def-attack-points':'def-attack-actual').focus();return;
+    }
     const panel=el(side+'Stats');
     if(panel.hidden)el(side+'StatsToggle').click();
     el(side+'-'+k+'-points').focus();
@@ -856,7 +880,8 @@ window.ChlohaSpriteIds={"dragonite":149,"tyranitar":248,"garchomp":445,"venusaur
     if(kind==='nature')m.nature[k]=input.value;
     else if(kind==='actual'){
      const val=Number(input.value);
-     if(!el('dbAuto').checked){m.manual[k]=val;const target=k==='hp'?(side==='att'?'attMaxHp':'hp'):k==='speed'?side+'Speed':side==='att'?'attack':'defense';if(k==='hp'||k==='speed'||activeStat(side)===k)el(target).value=input.value;render();refreshUI();return;}
+     if(!el('dbAuto').checked){m.manual[k]=val;const target=k==='hp'?(side==='att'?'attMaxHp':'hp'):k==='speed'?side+'Speed':side==='att'?'attack':'defense';if(side==='def'&&k==='attack'&&activeStat('att')==='foulPlay')el('attack').value=input.value;
+     else if(k==='hp'||k==='speed'||activeStat(side)===k)el(target).value=input.value;render();refreshUI();return;}
      const point=Array.from({length:33},(_,i)=>i).find(i=>calcStat(species(side),k,i,m.nature[k])===val);
      if(point===undefined){notify('この実数値は現在の性格・ポイント0〜32では設定できません。「入力モード」で自動反映をオフにすると手入力できます。');return;}
      m.points[k]=point;
@@ -866,10 +891,59 @@ window.ChlohaSpriteIds={"dragonite":149,"tyranitar":248,"garchomp":445,"venusaur
    el(`${side}-${k}-actual`).addEventListener('blur',()=>refreshUI());
   }
  }
+ // One owner for target Attack. Move its existing controls (and listeners)
+ // into the move card; keep the old save fields as write-only projections.
+ const refCopy={
+  ja:['相手の攻撃','ポイント','性格','実数値','ランク'],
+  en:['Target’s Attack','Points','Nature','Stat','Stage'],
+  fr:['Attaque de la cible','Points','Nature','Valeur','Niveau'],
+  de:['Angriff des Ziels','Punkte','Wesen','Wert','Stufe'],
+  es:['Ataque del objetivo','Puntos','Naturaleza','Valor','Nivel'],
+  'es-LA':['Ataque del objetivo','Puntos','Naturaleza','Valor','Nivel'],
+  it:['Attacco del bersaglio','Punti','Natura','Valore','Livello'],
+  ko:['상대의 공격','포인트','성격','실수치','랭크'],
+  'zh-Hans':['对手的攻击','点数','性格','实际值','等级'],
+  'zh-Hant':['對手的攻擊','點數','性格','實際值','等級']
+ };
+ const refPanel=node('section','stat-table');refPanel.id='targetAttack';
+ refPanel.dataset.noTranslate='';refPanel.setAttribute('aria-labelledby','targetAttackTitle');
+ const refTitle=node('strong'),refBudget=node('small');
+ refTitle.id='targetAttackTitle';
+ refPanel.append(refTitle,refBudget);
+ const refFields=['def-attack-points','def-attack-nature','def-attack-actual','attackStage'].map(id=>{
+  const input=el(id),home=input.parentNode,label=node('label'),caption=node('span');
+  label.append(caption);refPanel.append(label);
+  return {input,home,label,caption};
+ });
+ refPanel.hidden=true;el('attQuick').after(refPanel);
+ function refreshReference(){
+  const on=activeStat('att')==='foulPlay';
+  const words=refCopy[window.ChlohaLocale?.get?.()||'ja']||refCopy.en;
+  if(on===refPanel.hidden){
+   refPanel.hidden=!on;
+   for(const {input,home,label} of refFields)(on?label:home).append(input);
+   refFields[3].home.hidden=on;
+  }
+  el('def-attack-row').hidden=on;
+  el('att-attack-row').hidden=on;
+  el('attPreviewattack').classList.toggle('target-preview',on);
+  if(!on)return;
+  refTitle.textContent=words[0];
+  refBudget.textContent=Object.values(models.def.points).reduce((a,b)=>a+b,0)+' / 66';
+  refBudget.classList.toggle('over',el('defBudget').dataset.overLimit==='true');
+  refFields.forEach(({caption},i)=>{caption.textContent=words[i+1];});
+  const preview=el('attPreviewattack');
+  preview.dataset.noTranslate='';
+  preview.textContent=words[0]+' '+models.def.points.attack;
+  preview.setAttribute('aria-label',preview.textContent);
+  preview.classList.toggle('has-points',models.def.points.attack>0);
+ }
+ document.addEventListener('chloha:localechange',()=>{if(!refPanel.hidden)refreshReference();});
  function statValue(side,k){
   if(!el('dbAuto').checked){
    if(k==='hp')return Number(el(side==='att'?'attMaxHp':'hp').value);
    if(k==='speed')return Number(el(side+'Speed').value);
+   if(side==='def'&&k==='attack'&&activeStat('att')==='foulPlay')return Number(el('attack').value);
    if(activeStat(side)===k)return Number(el(side==='att'?'attack':'defense').value);
    if(models[side].manual[k]!==undefined)return models[side].manual[k];
   }
@@ -935,9 +1009,11 @@ window.ChlohaSpriteIds={"dragonite":149,"tyranitar":248,"garchomp":445,"venusaur
     const pv=el(side+'Preview'+k);pv.textContent=short[k]+' '+m.points[k];pv.setAttribute('aria-label',(side==='att'?'攻撃側 ':'防御側 ')+short[k]+' '+m.points[k]+'ポイント。編集する');pv.classList.toggle('has-points',m.points[k]>0);
     el(`${side}-${k}-points`).disabled=!el('dbAuto').checked;el(`${side}-${k}-range`).disabled=!el('dbAuto').checked;el(`${side}-${k}-nature`).disabled=k==='hp'||!el('dbAuto').checked;
    }
-   const total=Object.values(m.points).reduce((a,b)=>a+b,0)+(side==='def'&&activeStat('att')==='foulPlay'?Number(el('dbFoulAttackEv').value||0)-m.points.attack:0);for(const b of el(side+'Presets').querySelectorAll('button'))b.disabled=!el('dbAuto').checked;el(side+'Budget').dataset.overLimit=String(total>66);el(side+'Budget').textContent=`能力ポイント ${total} / 66（残り${66-total}） · Lv.50 / 個体値31`;
+   const total=Object.values(m.points).reduce((a,b)=>a+b,0);for(const b of el(side+'Presets').querySelectorAll('button'))b.disabled=!el('dbAuto').checked;el(side+'Budget').dataset.overLimit=String(total>66);el(side+'Budget').textContent=`能力ポイント ${total} / 66（残り${66-total}） · Lv.50 / 個体値31`;
    lastActive[side]=activeStat(side);
   }
+  if(activeStat('att')!=='foulPlay')delete el('attPreviewattack').dataset.noTranslate;
+  refreshReference();
   const r=window.ChlohaLastCalculation,a=r?.a,lo=r?Math.min(...r.r.rolls):0,hi=r?Math.max(...r.r.rolls):0;
   // A single glance should answer whether this selected attack can KO.
   const verdict=el('koSummary'),label=el('koVerdict'),detail=el('koVerdictDetail');
@@ -966,14 +1042,19 @@ window.ChlohaSpriteIds={"dragonite":149,"tyranitar":248,"garchomp":445,"venusaur
  }
  // Browser-level event adapter; original listeners remain intact and run first.
  document.addEventListener('input',e=>{
-  const id=e.target.id;if(!id||busy||id.endsWith('Search')||id==='battleObservedDamage'||e.target.closest('.stat-table'))return;
+  const id=e.target.id;if(!id||busy||id.endsWith('Search')||id==='battleObservedDamage'||(id!=='attackStage'&&e.target.closest('.stat-table')))return;
   importBridge(id);
   if(dbInputs.has(id)||id==='category'||id==='attackStage'||id==='defenseStage'){
    if(!el('dbAuto').checked){
-    if(id==='category')for(const side of ['att','def']){
-     const key=activeStat(side),target=side==='att'?'attack':'defense';
-     if(lastActive[side]!=='foulPlay')models[side].manual[lastActive[side]]=Number(el(target).value);
-     if(models[side].manual[key]!==undefined)el(target).value=models[side].manual[key];
+    if(id==='category'||id==='dbMove')for(const side of ['att','def']){
+     const key=activeStat(side),old=lastActive[side],target=side==='att'?'attack':'defense';
+     if(old===key)continue;
+     const from=old==='foulPlay'?'def':side,to=key==='foulPlay'?'def':side;
+     const stat=key==='foulPlay'?'attack':key;
+     models[from].manual[old==='foulPlay'?'attack':old]=Number(el(target).value);
+     if(old==='foulPlay'||key==='foulPlay'||models[to].manual[stat]!==undefined)
+      el(target).value=models[to].manual[stat]??calcStat(species(to),stat,models[to].points[stat],models[to].nature[stat]);
+     el(target+'Stage').value=models[to].rank[stat];
     }
     render();refreshUI();return;
    }
@@ -1084,7 +1165,12 @@ window.ChlohaSpriteIds={"dragonite":149,"tyranitar":248,"garchomp":445,"venusaur
   refreshAbilities();refreshDefenseAbilities();
   for(const [a,b,av,bv,al,bl]of saved)if(['attAbility','attItem'].includes(a)){put(a,bv,bl);put(b,av,al);}
   window.mdApplyStatuses();syncConditionalPower(true);
-  if(manual){put('attack',defValue);put('defense',attValue);}
+  if(manual){
+   if(activeStat('att')==='foulPlay'){
+    models.att.manual.attack=Number(attValue);models.att.manual.defense=Number(defValue);
+    for(const stat of ['attack','defense'])put(stat,models.def.manual[stat]??calcStat(species('def'),stat,models.def.points[stat],models.def.nature[stat]));
+   }else{put('attack',defValue);put('defense',attValue);}
+  }
   window.ChlohaCurrentAttMaxHp=Number(el('attMaxHp').value);
   // The move, common weather/terrain, and side-specific screens/support stay in place.
   ChlohaBattleHistory.length=0;refreshBattleHistory();setBattleStatus('攻守を入れ替えたため履歴を消去しました。');
@@ -1103,6 +1189,16 @@ window.ChlohaSpriteIds={"dragonite":149,"tyranitar":248,"garchomp":445,"venusaur
  const persistenceRestore=snapshot=>{
   models=structuredClone(snapshot.models);spitUpCount=snapshot.spitUpCount;conditionalPowerOverride=snapshot.conditionalPowerOverride;
   window.ChlohaMoveMechanic=ChlohaMovePolicy[el('dbMove').value]?.mechanic||'none';
+  // v2.0 persisted the active target fields outside models.def. Tuner snapshots
+  // have no controls and already supply the canonical model.
+  if(snapshot.controls&&window.ChlohaMoveMechanic==='foulPlay'){
+   const c=snapshot.controls;
+   if(c.dbAuto){
+    models.def.points.attack=Number(c.dbFoulAttackEv);
+    models.def.nature.attack=c.dbFoulAttackNature;
+   }
+   models.def.rank.attack=Number(c.attackStage);
+  }
   if(el('dbAuto').checked)el('category').value=movesById.get(el('dbMove').value).category;
   window.mdApplyStatuses();syncConditionalPower();
   window.ChlohaPreviousMoveId=el('dbMove').value;
