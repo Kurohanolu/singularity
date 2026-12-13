@@ -906,13 +906,15 @@ window.ChlohaSpriteIds={"dragonite":149,"tyranitar":248,"garchomp":445,"venusaur
   'zh-Hant':['對手的攻擊','點數','性格','實際值','等級']
  };
  const refPanel=node('section','stat-table');refPanel.id='targetAttack';
- refPanel.dataset.noTranslate='';refPanel.setAttribute('aria-labelledby','targetAttackTitle');
+ refPanel.setAttribute('aria-labelledby','targetAttackTitle');
  const refTitle=node('strong'),refBudget=node('small');
+ // Protect only custom copy. Moved controls still need native option translation.
+ refTitle.dataset.noTranslate=refBudget.dataset.noTranslate='';
  refTitle.id='targetAttackTitle';
  refPanel.append(refTitle,refBudget);
  const refFields=['def-attack-points','def-attack-nature','def-attack-actual','attackStage'].map(id=>{
   const input=el(id),home=input.parentNode,label=node('label'),caption=node('span');
-  label.append(caption);refPanel.append(label);
+  caption.dataset.noTranslate='';label.append(caption);refPanel.append(label);
   return {input,home,label,caption};
  });
  refPanel.hidden=true;el('attQuick').after(refPanel);
