@@ -8,8 +8,9 @@
    window.ChlohaMoveMechanicsData.TOUGH_CLAWS_CONTACT_MOVES.has(input.moveId);
   return contact?Math.max(1,Math.floor(input.attMaxHp/6)):0;
  }
- function inputAfterHits(input,index) {
-   if (!index) return input;
+ function inputAfterHits(input,index,firstHitRolls) {
+   // An immune first hit never consumes the target item or triggers damage effects.
+   if (!index || firstHitRolls.every(damage=>damage===0)) return input;
    let next = DamageEngine.afterFirstHit(input);
    const recoil=helmetRecoil(input);
    if(recoil)next={...next,attCurrentHp:Math.max(1,input.attCurrentHp-index*recoil)};
@@ -83,7 +84,7 @@ if(a.moveMechanic==='beatUpManual'){
  const baseAttacks=raw.split(',').map(x=>Number(x.trim()));
  if(baseAttacks.some(n=>n<1||n>255))throw Error('攻撃種族値は1〜255の範囲で入力してください');
  const powers=baseAttacks.map(n=>5+Math.floor(n/10));
- const hitRolls=powers.map((power,index)=>DamageEngine.calculate({...(inputAfterHits(a,index)),power,moveMechanic:'none'}).rolls);
+ const hitRolls=powers.map((power,index)=>DamageEngine.calculate({...(inputAfterHits(a,index,r.rolls)),power,moveMechanic:'none'}).rolls);
  const dist=window.ChlohaMultiHit.convolve(hitRolls,hitRolls.length);
  survival=itemKoChance(a,i=>hitRolls[i],{[hitRolls.length]:1});
  r={...r,rolls:[...dist.keys()],hitRolls,multiHitDistribution:dist,koProbability:a.currentHp===0?null:window.ChlohaMultiHit.koProbability(dist,a.currentHp)};
@@ -95,7 +96,7 @@ if(specialName){
  let accuracyMod=a.attItem==='widelens'?4505:a.attItem==='zoomlens'&&a.targetActed?4915:4096;
  if(a.defItem==='brightpowder')accuracyMod=Math.floor((accuracyMod*3686+2048)/4096);
  const accuracy=Math.min(100,Math.floor((100*spec.accuracy*accuracyMod+2047)/4096))/100;
- const hitRolls=spec.powers.map((power,index)=>DamageEngine.calculate({...(inputAfterHits(a,index)),power}).rolls);
+ const hitRolls=spec.powers.map((power,index)=>DamageEngine.calculate({...(inputAfterHits(a,index,r.rolls)),power}).rolls);
  const dist=engine.specialItemDistribution(specialName,i=>hitRolls[i],{accuracy,maxHits,skillLink:a.attAbility==='skillLink',loadedDice:a.attItem==='loadedDice'});
  const koProbability=a.currentHp===0?null:engine.koProbability(dist,a.currentHp);
  survival=itemKoChance(a,i=>hitRolls[i],{[spec.hits]:1},accuracy,a.attAbility!=='skillLink');
@@ -106,7 +107,7 @@ if(multiName&&a.moveMechanic!=='dualWingbeat'&&!(multiName==='ドラゴンアロ
  const engine=window.ChlohaMultiHit,perHit=new Map([[0,r.rolls]]);
  function rollsAt(index) {
    if (!perHit.has(index)) {
-     const input=inputAfterHits(a,index);
+     const input=inputAfterHits(a,index,r.rolls);
      perHit.set(index,input===a?r.rolls:DamageEngine.calculate(input).rolls);
    }
    return perHit.get(index);
@@ -117,7 +118,7 @@ if(multiName&&a.moveMechanic!=='dualWingbeat'&&!(multiName==='ドラゴンアロ
  r={...r,rolls:totals,hitRolls:r.rolls.slice(),multiHitDistribution:dist,koProbability};
 }
  if(a.moveMechanic==='dualWingbeat'&&r.hitRolls){
-  survival=itemKoChance(a,i=>i?DamageEngine.calculate({...inputAfterHits(a,1),moveMechanic:'none'}).rolls:r.hitRolls,{2:1});
+  survival=itemKoChance(a,i=>i?DamageEngine.calculate({...inputAfterHits(a,1,r.hitRolls),moveMechanic:'none'}).rolls:r.hitRolls,{2:1});
  } else if(!r.multiHitDistribution) survival=itemKoChance(a,()=>r.rolls,{1:1});
  if(survival!==null)r.koProbability=survival;
  return r;
