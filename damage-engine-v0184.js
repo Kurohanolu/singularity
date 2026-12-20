@@ -150,9 +150,9 @@ registerModifier('postRandom','type',20,()=>true,(c,v)=>floor(of32(v*c.a.defType
 // still subject to independent test vectors; trace exposes each step.
 // The screen and Friend Guard reductions share the final-damage modifier chain.
 // Combine fixed-point modifiers before applying once to avoid intermediate rounding.
-// Brick Break and Psychic Fangs remove screens before this hit's damage.
+// Brick Break, Psychic Fangs and Raging Bull remove screens before this hit's damage.
 // Stable IDs keep this rule independent of translated move names.
-const SCREEN_BREAKING_MOVES=new Set(['gw0169_p022','v096_085']);
+const SCREEN_BREAKING_MOVES=new Set(['gw0169_p022','v096_085','gw0170_u056']);
 const hasActiveScreen=a=>!SCREEN_BREAKING_MOVES.has(a.moveId)&&a.attAbility!=='infiltrator'&&!a.critical&&((a.screen==='reflect'&&a.category==='physical')||(a.screen==='lightScreen'&&a.category==='special'));
 registerFixedModifier('final','friendGuard',60,c=>c.a.friendGuardCount>0&&(c.a.balanceVersion!=='2026-12-02'||!MOLD_BREAKER_ABILITIES.has(c.a.attAbility)),3072);
 registerModifier('postRandom','burn',30,c=>c.a.burn&&c.a.category==='physical'&&!['guts','waterBubble'].includes(c.a.attAbility)&&c.a.moveMechanic!=='facade',(_,v)=>floor(v/2));

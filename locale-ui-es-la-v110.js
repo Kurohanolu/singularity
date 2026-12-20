@@ -230,7 +230,7 @@
  }
  const reasons=Object.freeze({
   'undefined':'No se especificó una explicación para este movimiento',
-  'パルデアケンタロスのフォルムに応じて技タイプを変更。壁破壊効果は計算対象外':'El tipo del movimiento cambia según la forma de Tauros de Paldea. No se calcula la eliminación de pantallas',
+  'パルデアケンタロスのフォルムに応じて技タイプを変更。壁のダメージ軽減を無効化':'El tipo cambia según la forma de Tauros de Paldea. Ignora la reducción de daño de las pantallas',
   'モルペコのまんぷく／はらぺこフォルムで技タイプを変更':'El tipo del movimiento cambia según la forma de Morpeko',
   'かくとう技の相性にひこう技の相性を乗算':'Se multiplican las efectividades de los tipos {fightingType} y {flyingType}',
   '天候またはフィールドによる威力とタイプの変化':'La potencia y el tipo cambian según el clima o el campo',
@@ -279,7 +279,7 @@
   '威力2倍の発動を手動チェックで指定（通常80・強化160）。確率抽選は計算対象外':'Marca manualmente la activación de potencia ×2 (normal 80; aumentada 160). No se calcula la selección aleatoria',
   'なげつけるの威力を手動選択。持ち物の所持・消費・追加効果は対象外':'Selecciona manualmente la potencia de {fling}. No se contemplan la posesión, el consumo ni los efectos adicionales del objeto',
   'みらいよちは着弾成立を前提に通常ダメージ計算。遅延・交代・着弾時の特殊判定は計算対象外':'Se calcula el daño normal de {futureSight} suponiendo que acierta. No se contemplan la demora, los cambios ni las comprobaciones especiales al impactar',
-  '物理・特殊のダメージ比較で攻撃方式を自動選択（実機未照合）':'Se elige automáticamente la categoría comparando el daño físico y especial (sin verificar en consola)',
+  '物理・特殊それぞれの実数値と能力ランクで攻撃方式を自動選択（同値は特殊、実機未照合）':'Elige la categoría según las estadísticas y sus niveles; en empate usa Especial (sin verificar en el juego)',
   '参加する1〜6匹の攻撃種族値を手動指定。ひんし・状態異常のポケモンは入力から除外':'Ingresa manualmente el Ataque base de 1 a 6 participantes. Excluye los Pokémon debilitados o con problemas de estado'
  });
  const reasonBindings={fightingType:['types','かくとう'],flyingType:['types','ひこう'],round:['moves','りんしょう'],assaultVest:['items','とつげきチョッキ'],flowerTrick:['moves','トリックフラワー'],frostBreath:['moves','こおりのいぶき'],fakeOut:['moves','ねこだまし'],suckerPunch:['moves','ふいうち'],gravApple:['moves','Gのちから'],gravity:['moves','じゅうりょく'],stockpile:['moves','たくわえる'],fling:['moves','なげつける'],futureSight:['moves','みらいよち']};

@@ -64,14 +64,23 @@ let r, survival=null;
   if(!stats)throw Error('シェルアームズはポケモンDBの能力値設定で計算してください');
   for(const pair of [stats.physical,stats.special])if(!pair||!['attack','defense'].every(k=>Number.isSafeInteger(pair[k])&&pair[k]>=1&&pair[k]<=9999))throw Error('シェルアームズの能力値が不正です');
   const ranked=(value,rank)=>Math.max(1,Math.floor(value*(rank>=0?(2+rank)/2:2/(2-rank))));
-  let physicalStage=a.attackStage;
+  // Each category owns its actual stats and stages. Old API callers may omit
+  // category-specific stages; retain the original shared-stage contract then.
+  const stages=pair=>{
+   const attackStage=pair.attackStage??a.attackStage,defenseStage=pair.defenseStage??a.defenseStage;
+   if(![attackStage,defenseStage].every(v=>Number.isInteger(v)&&v>=-6&&v<=6))throw Error('シェルアームズの能力ランクが不正です');
+   return {attackStage,defenseStage};
+  };
+  const physical=stages(stats.physical),special=stages(stats.special);
+  let physicalStage=physical.attackStage;
   if(a.defAbility==='intimidate'&&!['clearBody','whiteSmoke','hyperCutter','fullMetalBody','innerFocus','oblivious','ownTempo','scrappy'].includes(a.attAbility))physicalStage=Math.max(-6,physicalStage-1);
   if(a.attAbility==='thermalExchange'&&a.thermalExchangeActivated)physicalStage=Math.min(6,physicalStage+1);
   if(a.attAbility==='angerPoint'&&a.angerPointActivated)physicalStage=6;
   // Category is chosen from ranked Atk/Def vs SpA/SpD before critical,
   // ability, item, screen and other damage modifiers (pinned reference util).
-  const physicalChosen=ranked(stats.physical.attack,physicalStage)*ranked(stats.special.defense,a.defenseStage)>ranked(stats.special.attack,a.attackStage)*ranked(stats.physical.defense,a.defenseStage);
-  r=DamageEngine.calculate({...a,...(physicalChosen?stats.physical:stats.special),category:physicalChosen?'physical':'special',moveMechanic:'none'});
+  const physicalChosen=ranked(stats.physical.attack,physicalStage)*ranked(stats.special.defense,special.defenseStage)>ranked(stats.special.attack,special.attackStage)*ranked(stats.physical.defense,physical.defenseStage);
+  const chosen=physicalChosen?stats.physical:stats.special;
+  r=DamageEngine.calculate({...a,attack:chosen.attack,defense:chosen.defense,...(physicalChosen?physical:special),category:physicalChosen?'physical':'special',moveMechanic:'none'});
   r.trace.unshift('シェルアームズ: 物理・特殊の能力比を比較し、'+(physicalChosen?'物理':'特殊')+'方式を採用（同値は特殊）。');
  }else if(a.moveMechanic==='dualWingbeat'&&maxHits===1){
   r=DamageEngine.calculate({...a,moveMechanic:'none'});
@@ -97,9 +106,11 @@ if(specialName){
  if(a.defItem==='brightpowder')accuracyMod=Math.floor((accuracyMod*3686+2048)/4096);
  const accuracy=Math.min(100,Math.floor((100*spec.accuracy*accuracyMod+2047)/4096))/100;
  const hitRolls=spec.powers.map((power,index)=>DamageEngine.calculate({...(inputAfterHits(a,index,r.rolls)),power}).rolls);
- const dist=engine.specialItemDistribution(specialName,i=>hitRolls[i],{accuracy,maxHits,skillLink:a.attAbility==='skillLink',loadedDice:a.attItem==='loadedDice'});
+ const hitOptions={accuracy,maxHits,skillLink:a.attAbility==='skillLink',loadedDice:a.attItem==='loadedDice'};
+ const plan=engine.specialHitPlan(specialName,hitOptions);
+ const dist=engine.specialItemDistribution(specialName,i=>hitRolls[i],hitOptions);
  const koProbability=a.currentHp===0?null:engine.koProbability(dist,a.currentHp);
- survival=itemKoChance(a,i=>hitRolls[i],{[spec.hits]:1},accuracy,a.attAbility!=='skillLink');
+ survival=itemKoChance(a,i=>hitRolls[i],plan.counts,accuracy,plan.checkEveryHit);
  r={...r,rolls:[...dist.keys()],hitRolls,multiHitDistribution:dist,koProbability};
 }
 if(multiName&&a.moveMechanic!=='dualWingbeat'&&!(multiName==='ドラゴンアロー'&&(options.dragonDartsHits??'2')==='1')){
@@ -112,8 +123,9 @@ if(multiName&&a.moveMechanic!=='dualWingbeat'&&!(multiName==='ドラゴンアロ
    }
    return perHit.get(index);
  }
- survival=itemKoChance(a,rollsAt,engine.hitDistribution(multiName,{skillLink:a.attAbility==='skillLink'}));
- const dist=engine.totalDistribution(multiName,rollsAt,{maxHits,skillLink:a.attAbility==='skillLink',loadedDice:a.attItem==='loadedDice'});
+ const hitOptions={maxHits,skillLink:a.attAbility==='skillLink',loadedDice:a.attItem==='loadedDice'};
+ survival=itemKoChance(a,rollsAt,engine.plannedHitDistribution(multiName,hitOptions));
+ const dist=engine.totalDistribution(multiName,rollsAt,hitOptions);
  const totals=[...dist.keys()],koProbability=a.currentHp===0?null:engine.koProbability(dist,a.currentHp);
  r={...r,rolls:totals,hitRolls:r.rolls.slice(),multiHitDistribution:dist,koProbability};
 }

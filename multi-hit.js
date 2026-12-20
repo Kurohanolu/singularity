@@ -29,6 +29,20 @@ const ChlohaMultiHit = (() => {
   }
   return distribution;
  }
+ function limitCounts(counts,maxHits=Infinity){
+  if(!(maxHits===Infinity||Number.isInteger(maxHits)&&maxHits>=1))throw Error('Invalid maximum hit count');
+  const limited={};
+  for(const [count,prob] of Object.entries(counts)){
+   const n=Math.min(Number(count),maxHits);
+   limited[n]=(limited[n]||0)+prob;
+  }
+  return limited;
+ }
+ function plannedHitDistribution(name,options={}){
+  const hits=hitDistribution(name,options);
+  if(!hits)throw Error('Unsupported multi-hit move: '+name);
+  return limitCounts(hits,options.maxHits);
+ }
  function totalDistribution(name,rollsForHit,options={}){
   const hits=hitDistribution(name,options);
   if(!hits)throw Error('Unsupported multi-hit move: '+name);
@@ -83,14 +97,24 @@ const ChlohaMultiHit = (() => {
  }
  // Showdown battle-actions.ts: Loaded Dice Population Bomb chooses 4-10 hits
  // uniformly, with one accuracy check; Skill Link removes multiaccuracy.
+ function specialHitPlan(name,{skillLink=false,loadedDice=false,maxHits=Infinity}={}){
+  const spec=specialMoveSpec(name);
+  if(!spec)throw Error('Unsupported special multi-hit move: '+name);
+  const checkEveryHit=!skillLink&&!loadedDice;
+  const counts=loadedDice&&!skillLink&&spec.hits===10?[4,5,6,7,8,9,10]:[spec.hits];
+  return {counts:limitCounts(Object.fromEntries(counts.map(n=>[n,1/counts.length])),maxHits),checkEveryHit};
+ }
  function specialItemDistribution(name,rollsForHit,{accuracy=0.9,skillLink=false,loadedDice=false,maxHits=Infinity}={}){
   const spec=specialMoveSpec(name);
   if(!spec)throw Error('Unsupported special multi-hit move: '+name);
   if(!Number.isFinite(accuracy)||accuracy<0||accuracy>1)throw Error('Invalid accuracy');
   if(typeof rollsForHit!=='function')throw Error('rollsForHit must be a function');
-  if(!skillLink&&!loadedDice)return sequentialDistribution(rollsForHit,Array(Math.min(spec.hits,maxHits)).fill(accuracy));
+  const plan=specialHitPlan(name,{skillLink,loadedDice,maxHits});
+  if(plan.checkEveryHit)return sequentialDistribution(rollsForHit,Array(Math.min(spec.hits,maxHits)).fill(accuracy));
   const counts=loadedDice&&!skillLink&&spec.hits===10?[4,5,6,7,8,9,10]:[spec.hits];
-  const distribution=new Map([[0,1-accuracy]]);
+  // Never expose zero-probability support as an attainable damage value.
+  const distribution=new Map(accuracy<1?[[0,1-accuracy]]:[]);
+  if(accuracy===0)return distribution;
   for(const count of counts){
    const perHit=Array.from({length:Math.min(count,maxHits)},(_,i)=>rollsForHit(i,count));
    for(const [damage,p] of convolve(perHit,perHit.length))
@@ -110,7 +134,7 @@ const ChlohaMultiHit = (() => {
   if(Math.abs(total-1)>1e-9)throw Error('Damage distribution probabilities must sum to one');
   return Math.max(0,Math.min(1,ko));
  }
- return {hitDistribution,convolve,totalDistribution,sequentialDistribution,specialMoveSpec,specialMoveDistribution,specialItemDistribution,koProbability};
+ return {hitDistribution,plannedHitDistribution,convolve,totalDistribution,sequentialDistribution,specialMoveSpec,specialMoveDistribution,specialHitPlan,specialItemDistribution,koProbability};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=ChlohaMultiHit;
 if(typeof globalThis!=='undefined')globalThis.ChlohaMultiHit=ChlohaMultiHit;

@@ -130,7 +130,7 @@
   // Open tabs retain their current controls; the last successful save wins.
   // Do not write on pagehide unless an actual input operation is pending.
   function schedule(){if(applying)return;clearTimeout(timer);timer=setTimeout(save,80);}
-  const modelInput=id=>/^(att|def)-(hp|attack|defense|specialAttack|specialDefense|speed)-(points|range|nature|actual)$/.test(id);
+  const modelInput=id=>/^(att|def)-(hp|attack|defense|specialAttack|specialDefense|speed)-(points|range|nature|actual)$/.test(id)||/^(att-(attack|specialAttack)|def-(defense|specialDefense))-shellRank$/.test(id);
   for(const event of ['input','change'])doc.addEventListener(event,e=>{const id=e.target?.id;if(IDS.includes(id)||modelInput(id)||/^db(?:Att|Def)(?:Ev|HpEv|SpeedEv|Nature|SpeedNature)$/.test(id))schedule();});
   doc.addEventListener('click',e=>{const target=e.target.closest?.('button');if(target&&(target.closest('#attPresets,#defPresets,#spitUpChoices')||['swapSides','criticalToggle','resetBoard','battleCommit','battleUndo','battleReset'].includes(target.id)))schedule();});
   root.addEventListener('pagehide',()=>{if(timer!==null)save();});
